@@ -3,54 +3,49 @@ title: "LogGPT Privacy Policy"
 layout: page
 permalink: /Policies/Privacy_LogGPT_for_Safari/
 image: /assets/images/default-og-image.png
-excerpt: "Effective Date: 2025-03-20"
+excerpt: "Your conversations and exports belong to you."
 ---
 
-Effective Date: 2025-03-20
+Originally effective March 20, 2025. Revised November 29, 2026.
 
-## 1. Introduction
-Thank you for using LogGPT for Safari. Your privacy is important to us. This extension is designed to allow users to download their ChatGPT conversation history securely and privately.
+**Your conversations and exports belong to you.** This policy covers LogGPT Basic and Plus on Mac, iPhone, and iPad, including the Safari extension and the Save LogGPT to Files action. Distributed Computing Systems, LLC, the App Store seller, does not receive, sell, or share your conversation content, attachments, or exports through the app. LogGPT has no account of its own and uses no advertising, analytics, or tracking.
 
-## 2. Data Collection
-This extension does not collect, store, transmit, or share any user data. It operates entirely within your browser and does not interact with external servers.
+## What LogGPT accesses and why
 
-## 3. How the Extension Works
-- The extension reads and downloads your ChatGPT conversations as JSON files.
-- All downloaded files remain entirely on your device.
-- The extension does not track, log, or transmit any activity.
+When you export a conversation, LogGPT uses your existing Safari session to retrieve it from ChatGPT and prepare a JSON file on your device. With Plus, LogGPT can also request the generated files or uploaded attachments you choose to include and package them with the conversation in a `.lgpt` archive. When offline web thumbnails are enabled, LogGPT requests the existing thumbnail URLs recorded in the conversation. You can turn that option off in the Plus export settings.
 
-## 4. Permissions
-To function correctly, this extension requires minimal permissions:
-- Active Tab Access - Required to detect and download chat data from ChatGPT.
-- File Access - Required to save chat logs locally to your device.
+## Safari permissions and local settings
 
-The extension does not request internet access, tracking permissions, or background scripts.
+- **Website access.** Safari grants LogGPT access to `chatgpt.com` so it can offer the export controls and read the conversation you choose to export. You can revoke that access or disable LogGPT in Safari's extension settings at any time.
+- **Downloads and Files.** On Mac, Safari saves exports to your download location. On iPhone and iPad, you choose a destination in Files and can grant LogGPT access to a default folder for later saves.
+- **Extension storage and communication.** LogGPT keeps preferences and Plus status on your device. Its Safari background script passes messages between Safari and the LogGPT app for functions such as checking Plus access and preparing a mobile export.
 
-## 5. Third-Party Services
-This extension:
-- Does not use analytics or tracking
-- Does not connect to external servers
-- Does not share data with advertisers or third parties
+## Third-party services
 
-Your data remains completely private and under your control.
+- **ChatGPT and file hosts.** Export requests go to ChatGPT and the services that host the selected files or thumbnails. Those services handle requests under their own privacy policies or agreements. LogGPT does not send the resulting export back to them or to us. [OpenAI privacy policy](https://openai.com/policies/privacy-policy/)
+- **Apple.** The App Store handles purchases and restores through StoreKit. LogGPT checks your purchase entitlement on your device to enable Plus. [Apple privacy policy](https://www.apple.com/legal/privacy/)
+- **Storage you choose.** If you save to iCloud Drive or another file provider, that provider may sync the copy under your settings and its privacy policy.
 
-## 6. Security & User Control
-Since this extension does not collect data, there is:
-- No risk of data breaches.
-- Full user control over downloaded chat logs.
+## Security, retention, and your controls
 
-## 7. Compliance with Privacy Laws
-While this extension does not process user data, it aligns with global privacy standards:
-- GDPR (EU/UK): No personal data is processed, making this extension outside GDPR's scope.
-- CCPA (California): No personal information is collected, stored, or shared.
-- Other Global Privacy Laws (LGPD - Brazil, PIPEDA - Canada, etc.): This extension complies with privacy laws by ensuring no user data is collected.
+LogGPT prepares exports on your device and uses Safari's website permissions and the operating system's file access controls. You control where exports are saved and who has access to that location.
 
-## 8. Future Updates
-Future versions may introduce optional features that require user consent. Any such updates will be reflected in a revised privacy policy, and users will have the option to opt-in or decline.
+On iPhone and iPad, LogGPT stages a copy on your device while you choose where to save it. The staged copy is removed when the save succeeds or when you choose **Discard Export**. You can delete saved exports in Finder or Files, or through the storage provider you chose. We have no app-generated copy of your export to retain or delete.
 
-## 9. Changes to This Policy
-If this privacy policy is updated, changes will be reflected in the App Store listing and the extension settings page.
+## Privacy laws and your rights
 
-## 10. Contact Information
-For privacy-related inquiries, please visit our [Contact Page](/contact/).
+Your rights depend on where you live and the law that applies. These rights can apply to personal information we hold when you contact us, such as your email address and the details you send. You can use the private contact route below to ask what information we hold about you, request access or correction, request deletion where applicable, or raise a privacy concern.
+
+- **European Union and United Kingdom (GDPR and UK GDPR).** Where applicable, you can also request restriction or portability, object to processing, withdraw consent where it is the basis for processing, or complain to your data protection authority. [European Commission guidance](https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en) · [UK Information Commissioner's Office guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/)
+- **California (CCPA, as amended).** Where applicable, you can request to know, correct, or delete personal information and exercise your rights without discrimination. We do not sell personal information or share it for cross-context behavioral advertising. [California Privacy Protection Agency guidance](https://www.cppa.ca.gov/faq.html)
+- **Brazil (LGPD).** Where applicable, you can request confirmation of processing, access or correction, and exercise rights such as withdrawal of consent or deletion in the circumstances provided by law. [Brazilian data protection authority guidance](https://www.gov.br/anpd/pt-br/acesso-a-informacao/perguntas-frequentes)
+- **Canada (PIPEDA and applicable provincial laws).** Where applicable, you can request access to or correction of personal information and raise a complaint about its handling. [Office of the Privacy Commissioner of Canada guidance](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/)
+
+## Future features and policy changes
+
+We will update this page and its revision date if LogGPT's privacy practices change. You can reach this policy through **Help & Privacy** in LogGPT and the **Privacy Policy** link on its App Store listing. If a future optional feature requires your consent, we'll explain what information it uses and ask you to opt in before it is enabled. You can decline the feature.
+
+## Privacy questions and requests
+
+Use the [private contact form]({{ '/contact/#contact-form' | relative_url }}) for privacy questions or requests. The form prepares an email for you to send. If you send it, we use the information you provide to respond and handle your request, and keep the correspondence as needed for that purpose or as required by law. Please keep conversation content and private attachments out of public GitHub reports.
 

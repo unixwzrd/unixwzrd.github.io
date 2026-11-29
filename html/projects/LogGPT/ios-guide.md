@@ -11,7 +11,7 @@ excerpt: "Enable LogGPT in Safari, export ChatGPT conversations, and save JSON f
 
 LogGPT saves the ChatGPT conversation you have open in Safari. **Basic** saves a `.json` file. **LogGPT Plus** is a one-time upgrade that can save the conversation and selected images, charts, attachments, and web thumbnails in a ZIP-based `.lgpt` archive. Both save to the Files app.
 
-[LogGPT overview]({{ '/projects/LogGPT/' | relative_url }}) · [Get LogGPT support on GitHub](https://github.com/unixwzrd/LogGPT/issues/new/choose)
+[LogGPT overview]({{ '/projects/LogGPT/' | relative_url }}) · [Privacy Policy]({{ '/Policies/Privacy_LogGPT_for_Safari/' | relative_url }}) · [LogGPT Issues on GitHub](https://github.com/unixwzrd/LogGPT/issues)
 
 This guide applies to iOS and iPadOS 16 or later. The screenshots show iOS and iPadOS 27.2. Open the iPhone screenshots under each step to see where Safari and Files place the controls. Tap any screenshot to enlarge it.
 
@@ -270,5 +270,6 @@ If the destination reads **Files ' File Provider Storage**, open **On My iPhone*
 - **A file is still waiting to be saved.** Use **Save**, **Choose Location**, or **Change Location** to finish. Use **Discard Export** to clear the waiting file if you no longer need it.
 - **Collection has stopped progressing.** Tap **Cancel**. If the panel stays stuck, reload the conversation and try again. To save the conversation without waiting for attachments, turn off **Download artifacts** and save it as JSON.
 - **The folder is unavailable.** Use **Change Location** for the current file or **Set Default Folder** to choose a folder you can access.
+
 
 
