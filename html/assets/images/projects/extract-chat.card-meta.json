@@ -1,6 +1,6 @@
 {
   "card_style_version": 8,
-  "contributors_count": 0,
+  "contributors_count": 1,
   "description": "Extract ChatGPT sessions from downloaded JSON into HTML and Markdown with metadata, also chunking for ML pipeline.",
   "forks_count": 0,
   "language": "Python",
@@ -9,7 +9,23 @@
   "owner": "unixwzrd",
   "stargazers_count": 2,
   "title": "Extract Chat",
-  "top_languages": [],
+  "top_languages": [
+    {
+      "color": "#3572A5",
+      "name": "Python",
+      "share": "85%"
+    },
+    {
+      "color": "#ff9f43",
+      "name": "Swift",
+      "share": "14%"
+    },
+    {
+      "color": "#89e051",
+      "name": "Shell",
+      "share": "1%"
+    }
+  ],
   "updated_at": "2026-11-23T04:20:53Z"
 }
 

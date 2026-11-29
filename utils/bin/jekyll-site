@@ -114,6 +114,7 @@ start_service() {
     local run_link_check=${2:-false}
     local current_site=${3:-false}
     local lan_host=${4:-}
+    local localhost_only=${5:-false}
     if check_running; then
         echo "Jekyll is already running. Restarting..." >&2
         stop_service
@@ -123,12 +124,25 @@ start_service() {
     fi
     site_build "$skip_refresh" "$run_link_check"
 
-    local bind_host=localhost
+    local bind_host=10.0.0.67
     local preview_url=""
-    if [ -n "$lan_host" ]; then
-        bind_host=0.0.0.0
-        preview_url="http://${lan_host}:4000"
-        echo "LAN preview: ${preview_url}/ (no authentication; trusted networks only)"
+    if [ "$localhost_only" = "true" ]; then
+        bind_host=localhost
+    else
+        if [ -z "$lan_host" ] && command -v scutil >/dev/null 2>&1; then
+            local local_host_name
+            local_host_name=$(scutil --get LocalHostName 2>/dev/null) || local_host_name=""
+            if [[ "$local_host_name" =~ ^[[:alnum:]][[:alnum:]-]*$ ]]; then
+                lan_host="${local_host_name}.local"
+            fi
+        fi
+        preview_url="http://${lan_host:-localhost}:4000"
+        if [ -n "$lan_host" ]; then
+            echo "LAN preview: ${preview_url}/ (no authentication; trusted networks only)"
+        else
+            echo "LAN preview: http://<this-machine-LAN-IP>:4000/ (no authentication; trusted networks only)"
+            echo "Use --lan HOST to set the hostname used in generated preview URLs."
+        fi
     fi
 
     local serve_flags=(--future --drafts --unpublished --host "$bind_host" --port 4000 --trace)
@@ -179,7 +193,8 @@ OPTIONS:
     -r, --refresh     Force OpenGraph data refresh (slower builds)
     -c, --check-links Run HTMLProofer on _site after build
     --current          Serve only posts visible as of today; omit future posts and drafts
-    --lan HOST         Allow LAN access; use HOST (IP or hostname) in preview links
+    --lan HOST         Override the LAN hostname or IP used in preview links
+    --localhost        Listen on localhost only (cannot be combined with --lan)
 
 IMPORTANT: -n and -r are incompatible flags. If both are specified, -n takes
 precedence and the operation continues with a warning.
@@ -190,13 +205,15 @@ EXAMPLES:
     jekyll-site start --current    # Preview only the currently visible site
     jekyll-site restart            # Restart without OG refresh (fast mode)
     jekyll-site restart -r         # Restart with OG refresh (complete mode)
-    jekyll-site restart --lan 10.0.0.67  # Share drafts on the trusted LAN
+    jekyll-site restart --lan 10.0.0.67  # Advertise a specific LAN address
+    jekyll-site restart --localhost     # Keep the preview on this machine
     jekyll-site build -n           # Build without OG refresh
     jekyll-site stop               # Stop the server
 
 DEFAULT BEHAVIOR:
     - serve: Include future-dated, draft, and published-false posts for editorial preview
-    - localhost-only unless --lan HOST is supplied; LAN previews have no login
+    - serve: Listen on all IPv4 interfaces; LAN previews have no login
+    - serve: Use the macOS .local name in preview links when available
     - start: Refresh OG data (complete mode)
     - restart: Skip OG data refresh (fast mode)
     - build: Refresh OG data (complete mode)
@@ -209,6 +226,7 @@ force_refresh=false
 run_link_check=false
 current_site=false
 lan_host=""
+localhost_only=false
 command=""
 
 while [[ $# -gt 0 ]]; do
@@ -237,6 +255,10 @@ while [[ $# -gt 0 ]]; do
             lan_host="$2"
             shift 2
             ;;
+        --localhost)
+            localhost_only=true
+            shift
+            ;;
         build|start|stop|restart|-h|--help)
             command="$1"
             shift
@@ -248,6 +270,11 @@ while [[ $# -gt 0 ]]; do
             ;;
     esac
 done
+
+if [ "$localhost_only" = true ] && [ -n "$lan_host" ]; then
+    echo "--localhost and --lan cannot be combined." >&2
+    exit 1
+fi
 
 if [ "$skip_refresh" = true ] && [ "$force_refresh" = true ]; then
     echo "Warning: Both -n/--no-refresh and -r/--refresh flags specified"
@@ -278,14 +305,14 @@ case "$command" in
         site_build "$skip_refresh" "$run_link_check"
         ;;
     start)
-        start_service "$skip_refresh" "$run_link_check" "$current_site" "$lan_host"
+        start_service "$skip_refresh" "$run_link_check" "$current_site" "$lan_host" "$localhost_only"
         ;;
     stop)
         stop_service
         ;;
     restart)
         stop_service
-        start_service "$skip_refresh" "$run_link_check" "$current_site" "$lan_host"
+        start_service "$skip_refresh" "$run_link_check" "$current_site" "$lan_host" "$localhost_only"
         ;;
     *)
         show_help
