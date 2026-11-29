@@ -72,7 +72,7 @@ Commit the consolidation as one coherent change: canonical implementation files,
 | [`bin/fix_image_case_sensitivity.py`](bin/fix_image_case_sensitivity.py) | Finds/fixes image path casing against files on disk. |
 | [`bin/fix_image_paths.py`](bin/fix_image_paths.py) | Repairs image paths in eligible content; writes source changes. |
 | [`bin/fix_internal_links.py`](bin/fix_internal_links.py) | Repairs selected internal links in source; review its target selection and diff. |
-| [`bin/jekyll-site`](bin/jekyll-site) | Build/serve wrapper for Jekyll, including optional local rendered-site checks. Serving on a LAN requires an explicit bind address/hostname and exposes draft-inclusive preview content without authentication; keep it on a trusted network. |
+| [`bin/jekyll-site`](bin/jekyll-site) | Build/serve wrapper for Jekyll, including optional local rendered-site checks. `start` and `restart` serve on the LAN by default with no authentication; use `--localhost` for loopback-only access or `--current` to omit drafts. |
 | [`bin/list_tags.rb`](bin/list_tags.rb) | Lists configured/published tag values for editorial inspection. |
 | [`bin/render-blog-diagram.py`](bin/render-blog-diagram.py) | Renders one Graphviz or Mermaid diagram source to image output; requires the corresponding renderer on `PATH`. |
 | [`bin/render-jekyll-template-graph`](bin/render-jekyll-template-graph) | Produces a graph of Jekyll template/include relationships for inspection. |
@@ -171,5 +171,6 @@ The only automatically reportable browser-output locations are `output/playwrigh
 - [Deployment](../docs/guides/deployment.md)
 - [Environment setup](../docs/guides/environment-setup.md)
 - [Maintenance](../docs/guides/maintenance.md)
+
 
 

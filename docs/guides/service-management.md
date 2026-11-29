@@ -79,7 +79,7 @@ The [utils/bin/jekyll-site](../../utils/bin/jekyll-site) script manages Jekyll i
 
 Local serving includes future-dated posts, Markdown drafts, and posts marked `published: false` by default so scheduled work can be reviewed. Pass `--current` to `start` or `restart` when you need the site exactly as it is visible today.
 
-For trusted-LAN editorial review, use `utils/bin/jekyll-site restart --lan HOST` with this Mac's reachable IP address or hostname. Open `http://HOST:4000/`, not HTTPS. This exposes drafts without authentication on all IPv4 interfaces; it does not change the firewall/router or the production site. Restart without `--lan` to return to localhost-only binding. Local read-aloud remains localhost-only. Starting or restarting services is an explicit operator action, not part of automated tests.
+`start` and `restart` listen on all IPv4 interfaces by default for trusted-LAN editorial review. On macOS, the wrapper advertises this Mac's `.local` name when available. Open the printed `http://HOST:4000/` URL from another device, or use `--lan HOST` with the Mac's reachable IP or DNS name if the other device cannot resolve `.local`. Use `restart --localhost` for loopback-only access. LAN access has no authentication and includes drafts unless you pass `--current`; it does not change the firewall/router or the production site. Local read-aloud remains localhost-only. Starting or restarting services is an explicit operator action, not part of automated tests.
 
 #### 3. **File Watcher (Standalone)**
 
@@ -125,4 +125,5 @@ The [utils/bin/file_watcher](../../utils/bin/file_watcher) script manages the fi
 ### Service Status and Monitoring
 
 - Use the service scripts to check status, restart, or stop services as needed.
+
 

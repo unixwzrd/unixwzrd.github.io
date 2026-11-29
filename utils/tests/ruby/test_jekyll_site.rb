@@ -19,34 +19,49 @@ class JekyllSiteTest < Minitest::Test
     output, status = Open3.capture2e("bash", SCRIPT, "--help")
     assert status.success?, output
     assert_includes output, "--lan HOST"
+    assert_includes output, "--localhost"
     [[], ["--current"], ["http://10.0.0.67"], ["10.0.0.67:4000"]].each do |args|
       output, status = Open3.capture2e("bash", SCRIPT, "restart", "--lan", *args)
       refute status.success?, output
       assert_includes output, "--lan requires"
       refute_includes output, "Stopping Jekyll-site"
     end
+    output, status = Open3.capture2e("bash", SCRIPT, "restart", "--localhost", "--lan", "xanax.local")
+    refute status.success?, output
+    assert_includes output, "cannot be combined"
+    refute_includes output, "Stopping Jekyll-site"
   end
 
   def test_preview_and_current_modes_preserve_the_requested_bind_and_public_host
     function = File.read(SCRIPT)[/^start_service\(\) \{\n.*?^\}/m]
     refute_nil function
+    binds = [
+      ["", "false", "preview-mac", "0.0.0.0", "http://preview-mac.local:4000"],
+      ["", "false", "", "0.0.0.0", "http://localhost:4000"],
+      ["10.0.0.67", "false", "preview-mac", "0.0.0.0", "http://10.0.0.67:4000"],
+      ["xanax.local", "false", "preview-mac", "0.0.0.0", "http://xanax.local:4000"],
+      ["", "true", "preview-mac", "localhost", ""],
+    ]
     Dir.mktmpdir("jekyll-wrapper-test-") do |dir|
-      [false, true].product(["", "10.0.0.67", "xanax.local"]).each do |current, host|
+      [false, true].product(binds).each do |current, (host, local_only, local_name, bind, url)|
         harness = <<~BASH
           BASE_DIR="$1"
           pid_file="$2/pid"
           check_running() { return 1; }
           check_port_in_use() { return 1; }
           site_build() { :; }
+          local_name="$6"
+          scutil() { [ -n "$local_name" ] && printf '%s\\n' "$local_name"; }
           bundle() { printf 'ENV=%s URL=%s ARGS=' "$JEKYLL_ENV" "$JEKYLL_PREVIEW_URL"; printf '<%s>' "$@"; printf '\\n'; }
           #{function}
-          start_service true false "$3" "$4"
+          start_service true false "$3" "$4" "$5"
           wait
         BASH
-        output, status = Open3.capture2e("bash", "-c", harness, "wrapper-test", ROOT, dir, current.to_s, host)
+        output, status = Open3.capture2e("bash", "-c", harness, "wrapper-test", ROOT, dir, current.to_s, host, local_only, local_name)
         assert status.success?, output
-        assert_includes output, "ENV=development URL=#{host.empty? ? '' : "http://#{host}:4000"} ARGS="
-        assert_includes output, "<--host><#{host.empty? ? 'localhost' : '0.0.0.0'}><--port><4000>"
+        assert_includes output, "ENV=development URL=#{url} ARGS="
+        assert_includes output, "<--host><#{bind}><--port><4000>"
+        local_only == "true" ? refute_includes(output, "LAN preview:") : assert_includes(output, "no authentication")
         %w[--future --drafts --unpublished].each do |flag|
           current ? refute_includes(output, "<#{flag}>") : assert_includes(output, "<#{flag}>")
         end
@@ -75,5 +90,6 @@ class JekyllSiteTest < Minitest::Test
     end
   end
 end
+
 
 
