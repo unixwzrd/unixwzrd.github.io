@@ -9,17 +9,21 @@ short_link_basis: "/projects/Secrets-Kit/_posts/2026-11-29-what-the-1password-br
 short_url: "https://unixwzrd.ai/s/27749f4cbc/"
 tags: [security, privacy, secrets-management, local-first]
 excerpt: "1Password says its vaults were unaffected, but an attacker copied some customer account records. Those two facts tell us more about credential security than either one alone."
-image: /assets/images/projects/Secrets-Kit-Banner.png
+image:
+  path: /assets/images/blog/secrets-kit/1password-breach-hero.jpg
+  width: 1672
+  height: 941
+  alt: "The 1Password Breach: What vault encryption doesn't protect. A closed steel vault sits apart from server racks showing a warning, with a Secrets Kit banner in the lower-right corner."
 discussion_prompt: "If your credential service were compromised tomorrow, what would still be outside its reach?"
 ---
 
-When I read that a password manager has been breached, my first question is: *What did the attacker actually get?* "They got in" matters, but it doesn't tell me whether they got a password, an account record, or the ability to change the service itself. Those are different problems, and they need different defenses.
+When a password manager reports a breach, I ask what the attacker could read and what they could change. In its [November 25 disclosure](https://1password.com/blog/update-on-nov-2026-security-incident), 1Password says an attacker copied some customer account records, but vault contents and the keys that protect them were unaffected.
 
 ## What 1Password disclosed
 
-In its [November 25 disclosure](https://1password.com/blog/update-on-nov-2026-security-incident), 1Password says it began investigating a compromised employee GitHub account on November 19. The attacker copied private source code, reached the company's build and deployment systems, and pushed malicious code to backend services. That code retrieved account records for a subset of customers. The records included names, sign-in email addresses, account metadata, and tokens from some invitation, provisioning, and account-recovery links. 1Password says those tokens were not enough on their own to access an account.
+1Password says it began investigating a compromised employee GitHub account on November 19. The attacker copied private source code, reached the company's build and deployment systems, and pushed malicious code to backend services. That code retrieved account records for a subset of customers. The records included names, sign-in email addresses, account metadata, and tokens from some invitation, provisioning, and account-recovery links. 1Password says those tokens were not enough on their own to access an account.
 
-The company says customer vault contents, the keys that protect them, and account recovery keys were **not** affected. It also says its apps and browser extensions were unaffected. That's worth stating plainly: the disclosure describes a backend and account-data breach, not a theft of customer passwords. 1Password advises customers to watch for phishing, not to change their account credentials because of this incident. It has promised a fuller root-cause analysis once the investigation is complete.
+The company says account recovery keys, 1Password apps, and browser extensions were also unaffected. It advises customers to watch for phishing, not to change their account credentials because of this incident. 1Password has promised a fuller root-cause analysis once the investigation is complete.
 
 ## The vault is one boundary, not the whole system
 
