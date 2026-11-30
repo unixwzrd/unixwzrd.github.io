@@ -124,7 +124,7 @@ start_service() {
     fi
     site_build "$skip_refresh" "$run_link_check"
 
-    local bind_host=10.0.0.67
+    local bind_host="${JEKYLL_BIND_HOST:-0.0.0.0}"
     local preview_url=""
     if [ "$localhost_only" = "true" ]; then
         bind_host=localhost
@@ -212,7 +212,7 @@ EXAMPLES:
 
 DEFAULT BEHAVIOR:
     - serve: Include future-dated, draft, and published-false posts for editorial preview
-    - serve: Listen on all IPv4 interfaces; LAN previews have no login
+    - serve: Listen on all IPv4 interfaces unless JEKYLL_BIND_HOST is set; LAN previews have no login
     - serve: Use the macOS .local name in preview links when available
     - start: Refresh OG data (complete mode)
     - restart: Skip OG data refresh (fast mode)

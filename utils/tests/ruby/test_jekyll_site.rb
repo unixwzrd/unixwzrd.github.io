@@ -36,14 +36,16 @@ class JekyllSiteTest < Minitest::Test
     function = File.read(SCRIPT)[/^start_service\(\) \{\n.*?^\}/m]
     refute_nil function
     binds = [
-      ["", "false", "preview-mac", "0.0.0.0", "http://preview-mac.local:4000"],
-      ["", "false", "", "0.0.0.0", "http://localhost:4000"],
-      ["10.0.0.67", "false", "preview-mac", "0.0.0.0", "http://10.0.0.67:4000"],
-      ["xanax.local", "false", "preview-mac", "0.0.0.0", "http://xanax.local:4000"],
-      ["", "true", "preview-mac", "localhost", ""],
+      ["", "false", "preview-mac", nil, "0.0.0.0", "http://preview-mac.local:4000"],
+      ["", "false", "", nil, "0.0.0.0", "http://localhost:4000"],
+      ["10.0.0.67", "false", "preview-mac", nil, "0.0.0.0", "http://10.0.0.67:4000"],
+      ["xanax.local", "false", "preview-mac", nil, "0.0.0.0", "http://xanax.local:4000"],
+      ["", "true", "preview-mac", nil, "localhost", ""],
+      ["", "false", "preview-mac", "10.0.0.67", "10.0.0.67", "http://preview-mac.local:4000"],
+      ["", "true", "preview-mac", "10.0.0.67", "localhost", ""],
     ]
     Dir.mktmpdir("jekyll-wrapper-test-") do |dir|
-      [false, true].product(binds).each do |current, (host, local_only, local_name, bind, url)|
+      [false, true].product(binds).each do |current, (host, local_only, local_name, bind_override, bind, url)|
         harness = <<~BASH
           BASE_DIR="$1"
           pid_file="$2/pid"
@@ -57,7 +59,7 @@ class JekyllSiteTest < Minitest::Test
           start_service true false "$3" "$4" "$5"
           wait
         BASH
-        output, status = Open3.capture2e("bash", "-c", harness, "wrapper-test", ROOT, dir, current.to_s, host, local_only, local_name)
+        output, status = Open3.capture2e({ "JEKYLL_BIND_HOST" => bind_override }, "bash", "-c", harness, "wrapper-test", ROOT, dir, current.to_s, host, local_only, local_name)
         assert status.success?, output
         assert_includes output, "ENV=development URL=#{url} ARGS="
         assert_includes output, "<--host><#{bind}><--port><4000>"
@@ -90,6 +92,7 @@ class JekyllSiteTest < Minitest::Test
     end
   end
 end
+
 
 
 
