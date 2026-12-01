@@ -1,7 +1,7 @@
 {
   "card_style_version": 8,
   "contributors_count": 1,
-  "description": "Extract ChatGPT sessions from downloaded JSON into HTML and Markdown with metadata, also chunking for ML pipeline.",
+  "description": "Transform exported AI conversations into searchable, portable HTML and Markdown archives, preserving documents, images, interactive content, and conversation context. Completely offline, with configurable chunking for AI conversation continuity.",
   "forks_count": 0,
   "language": "Python",
   "name": "extract-chat",

@@ -1,82 +1,74 @@
 projects:
-  - name: Case-Analytics
-    owner: unixwzrd
-    title: Case Analytics
-    description: |-
-      AI-powered analysis tool for legal case documents, focusing on parental alienation detection and pattern recognition in high-conflict divorce cases.
-    image_url: /assets/images/child-with-robot.png
-    banner_image_url: /assets/images/child-with-robot.png
-    page_url: /projects/Case-Analytics/
-    visibility: private
-  - name: PA-Awareness-1
-    owner: unixwzrd
-    title: Parental Alienation Awareness
-    description: |-
-      Parental Alienation Awareness: A data-driven look at the scope, impact, and damage to children, families, and society.
-    image_url: /assets/images/projects/PA-devastation-1.png
-    banner_image_url: /assets/images/projects/PA-devastation-1.png
-    page_url: /projects/PA-Awareness-1/
-    visibility: private
   - name: LogGPT
     owner: unixwzrd
     title: LogGPT and LogGPT Plus
     description: |-
-      Safari extension for exporting ChatGPT conversations as JSON, with an optional Plus upgrade that preserves generated and uploaded artifacts in a ZIP archive.
+      Preserve your ChatGPT conversations with Safari on Mac, iPhone, and iPad. Export conversation JSON and, with Plus, recover and archive uploaded and generated artifacts in a portable archive.
     image_url: /assets/images/projects/LogGPT.png
     banner_image_url: /assets/images/projects/LogGPT-banner.png
     page_url: /projects/LogGPT/
     visibility: public
     repo_url: https://github.com/unixwzrd/LogGPT
-  - name: UnicodeFix
-    owner: unixwzrd
-    title: UnicodeFix
-    description: |-
-      Evidence-based local audit and safe cleanup for hidden Unicode, provenance, and configured watermark signals.
-    image_url: /assets/images/projects/UnicodeFix.png
-    banner_image_url: /assets/images/projects/UnicodeFix-banner.png
-    page_url: /projects/UnicodeFix/
-    visibility: public
-    repo_url: https://github.com/unixwzrd/UnicodeFix
-  - name: Secrets-Kit
-    owner: unixwzrd
-    title: Secrets Kit
-    description: |-
-      Secrets Kit 2.0.5 is available: free, unlimited LAN peer-to-peer secrets management, with optional paid Remote Secret Sync across networks.
-    image_url: /assets/images/projects/Secrets-Kit-Banner.png
-    banner_image_url: /assets/images/projects/Secrets-Kit-Banner.png
-    page_url: /projects/Secrets-Kit/
-    visibility: public
-    repo_url: https://github.com/unixwzrd/Secrets-Kit
-  - name: LLM-Ops-Kit
-    owner: unixwzrd
-    title: LLM Ops Kit
-    description: |-
-      Operational toolkit for running, deploying, debugging, and maintaining self-hosted AI stacks across hosts.
-    image_url: /assets/images/projects/LLM-Ops-Kit.png
-    banner_image_url: /assets/images/projects/LLM-Ops-Kit/LLM-OPS-Kit-banner.png
-    page_url: /projects/LLM-Ops-Kit/
-    visibility: public
-    repo_url: https://github.com/unixwzrd/LLM-Ops-Kit
   - name: extract-chat
     owner: unixwzrd
     title: Extract Chat
     description: |-
-      Extract ChatGPT sessions from downloaded JSON into HTML and Markdown with metadata, also chunking for ML pipeline.
+      Transform exported AI conversations into searchable, portable HTML and Markdown archives, preserving documents, images, interactive content, and conversation context. Completely offline, with configurable chunking for AI conversation continuity.
     image_url: /assets/images/projects/extract-chat.png
     banner_image_url: /assets/images/projects/extract-chat-banner.png
     page_url: /projects/extract-chat/
     visibility: public
     repo_url: https://github.com/unixwzrd/extract-chat
+  - name: Secrets-Kit
+    owner: unixwzrd
+    title: Secrets Kit
+    description: |-
+      Local-first credential management for developers, applications, and AI agents. Free, unlimited LAN peer-to-peer synchronization, with optional paid end-to-end encrypted remote synchronization across networks.
+    image_url: /assets/images/projects/Secrets-Kit-Banner.png
+    banner_image_url: /assets/images/projects/Secrets-Kit-Banner.png
+    page_url: /projects/Secrets-Kit/
+    visibility: public
+    repo_url: https://github.com/unixwzrd/Secrets-Kit
   - name: WebReader
     owner: unixwzrd
     title: WebReader for Safari
     description: |-
-      A local-first Safari extension that reads selected text or complete articles aloud through your own text-to-speech system.
+      Listen to selected text, articles, and AI conversations using your own local or remote text-to-speech system.
     image_url: /assets/images/projects/WebReader.png
     banner_image_url: /assets/images/projects/WebReader/webreader-banner.png
     page_url: /projects/WebReader/
     visibility: public
     repo_url: https://github.com/unixwzrd/WebReader
+  - name: UnicodeFix
+    owner: unixwzrd
+    title: UnicodeFix
+    description: |-
+      Evidence-based local auditing, normalization, and safe cleanup of hidden Unicode characters, provenance markers, and configured watermark signals. Available as a Python library and command-line tool.
+    image_url: /assets/images/projects/UnicodeFix.png
+    banner_image_url: /assets/images/projects/UnicodeFix-banner.png
+    page_url: /projects/UnicodeFix/
+    visibility: public
+    repo_url: https://github.com/unixwzrd/UnicodeFix
+  - name: code-analytics
+    owner: unixwzrd
+    title: Code Analysis Suite
+    description: |-
+      Local, evidence-backed software architecture analysis for Python, JavaScript/JSX, and Ruby. Inspect dependencies, assess change impact, retain reports, and compare findings before refactoring. WebUI in beta.
+    image_url: /assets/images/projects/code-analytics/code-analysis-banner.png
+    banner_image_url: /assets/images/projects/code-analytics/code-analysis-banner.png
+    page_url: /projects/code-analytics/
+    visibility: public
+    repo_url: https://github.com/unixwzrd/code-analytics
+  - name: LLM-Ops-Kit
+    owner: unixwzrd
+    title: LLM Ops Kit
+    description: |-
+      Operational infrastructure for deploying, monitoring, debugging, and maintaining self-hosted AI systems across multiple hosts.
+    image_url: /assets/images/projects/LLM-Ops-Kit.png
+    banner_image_url: /assets/images/projects/LLM-Ops-Kit/LLM-OPS-Kit-banner.png
+    page_url: /projects/LLM-Ops-Kit/
+    visibility: public
+    repo_url: https://github.com/unixwzrd/LLM-Ops-Kit
   - name: localops-ui-kit
     owner: unixwzrd
     title: LocalOps UI Kit
@@ -87,35 +79,6 @@ projects:
     page_url: /projects/localops-ui-kit/
     visibility: public
     repo_url: https://github.com/unixwzrd/localops-ui-kit
-  - name: code-analytics
-    owner: unixwzrd
-    title: Code Analysis Suite
-    description: |-
-      Local, evidence-backed architecture analysis for Python, JavaScript/JSX, and Ruby. Retain reports, inspect dependencies and change impact, and compare findings before refactoring. WebUI in beta.
-    image_url: /assets/images/projects/code-analytics/code-analysis-banner.png
-    banner_image_url: /assets/images/projects/code-analytics/code-analysis-banner.png
-    page_url: /projects/code-analytics/
-    visibility: public
-    repo_url: https://github.com/unixwzrd/code-analytics
-  - name: mlx-harmony
-    owner: unixwzrd
-    title: MLX Harmony
-    description: |-
-      Run GPT-OSS and other MLX-compatible models through a single, lightweight interface.
-    image_url: /assets/images/projects/mlx-harmony.png
-    banner_image_url: /assets/images/projects/MLX-Harmony/MLX_Harmony_Banner.png
-    page_url: /projects/mlx-harmony/
-    visibility: none
-  - name: ConnectomeAI
-    owner: unixwzrd
-    title: ConnectomeAI
-    description: |-
-      ConnectomeAI: experiments in mapping and orchestrating AI tools, workflows, and knowledge graphs.
-    image_url: /assets/images/projects/ConnectomeAI.png
-    banner_image_url: /assets/images/projects/ConnectomeAI.png
-    page_url: /projects/ConnectomeAI/
-    visibility: public
-    repo_url: https://github.com/unixwzrd/ConnectomeAI
   - name: venvutil
     owner: unixwzrd
     title: VenvUtil
@@ -126,6 +89,15 @@ projects:
     page_url: /projects/venvutil/
     visibility: public
     repo_url: https://github.com/unixwzrd/venvutil
+  - name: ConnectomeAI
+    owner: unixwzrd
+    title: ConnectomeAI
+    description: |-
+      Experiments in mapping and orchestrating AI tools, workflows, and knowledge graphs.
+    image_url: /assets/images/projects/ConnectomeAI.png
+    banner_image_url: /assets/images/projects/ConnectomeAI.png
+    page_url: /projects/ConnectomeAI/
+    visibility: none
   - name: TorchDevice
     owner: unixwzrd
     title: TorchDevice
@@ -134,8 +106,16 @@ projects:
     image_url: /assets/images/projects/TorchDevice.png
     banner_image_url: /assets/images/projects/TorchDevice.png
     page_url: /projects/TorchDevice/
-    visibility: public
-    repo_url: https://github.com/unixwzrd/TorchDevice
+    visibility: none
+  - name: mlx-harmony
+    owner: unixwzrd
+    title: MLX Harmony
+    description: |-
+      Run GPT-OSS and other MLX-compatible models through a single, lightweight interface.
+    image_url: /assets/images/projects/mlx-harmony.png
+    banner_image_url: /assets/images/projects/MLX-Harmony/MLX_Harmony_Banner.png
+    page_url: /projects/mlx-harmony/
+    visibility: none
   - name: oobabooga-macOS
     owner: unixwzrd
     title: Oobabooga macOS
@@ -154,4 +134,22 @@ projects:
     banner_image_url: /assets/images/projects/text-generation-webui-macos.png
     page_url: /projects/text-generation-webui-macos/
     visibility: none
+  - name: Case-Analytics
+    owner: unixwzrd
+    title: Case Analytics
+    description: |-
+      AI-powered analysis of legal case documents, focusing on parental alienation detection and pattern recognition in high-conflict divorce cases.
+    image_url: /assets/images/child-with-robot.png
+    banner_image_url: /assets/images/child-with-robot.png
+    page_url: /projects/Case-Analytics/
+    visibility: private
+  - name: PA-Awareness-1
+    owner: unixwzrd
+    title: Parental Alienation Awareness
+    description: |-
+      A data-driven look at the scope, impact, and damage of parental alienation to children, families, and society.
+    image_url: /assets/images/projects/PA-devastation-1.png
+    banner_image_url: /assets/images/projects/PA-devastation-1.png
+    page_url: /projects/PA-Awareness-1/
+    visibility: private
 

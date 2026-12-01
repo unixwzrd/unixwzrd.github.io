@@ -1,7 +1,7 @@
 {
   "card_style_version": 8,
   "contributors_count": 3,
-  "description": "Operational toolkit for running, deploying, debugging, and maintaining self-hosted AI stacks across hosts.",
+  "description": "Operational infrastructure for deploying, monitoring, debugging, and maintaining self-hosted AI systems across multiple hosts.",
   "forks_count": 0,
   "language": "Python",
   "name": "LLM-Ops-Kit",

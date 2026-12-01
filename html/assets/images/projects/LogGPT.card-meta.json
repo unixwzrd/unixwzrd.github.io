@@ -1,11 +1,11 @@
 {
   "card_style_version": 8,
   "contributors_count": 2,
-  "description": "Safari extension for exporting ChatGPT conversations as JSON, with an optional Plus upgrade that preserves generated and uploaded artifacts in a ZIP archive.",
+  "description": "Preserve your ChatGPT conversations with Safari on Mac, iPhone, and iPad. Export conversation JSON and, with Plus, recover and archive uploaded and generated artifacts in a portable archive.",
   "forks_count": 0,
   "language": "JavaScript",
   "name": "LogGPT",
-  "open_issues_count": 0,
+  "open_issues_count": 1,
   "owner": "unixwzrd",
   "stargazers_count": 7,
   "title": "LogGPT and LogGPT Plus",
@@ -13,17 +13,17 @@
     {
       "color": "#f7df1e",
       "name": "JavaScript",
-      "share": "78%"
+      "share": "64%"
     },
     {
       "color": "#ff9f43",
       "name": "Swift",
-      "share": "16%"
+      "share": "32%"
     },
     {
       "color": "#e34c26",
       "name": "HTML",
-      "share": "3%"
+      "share": "2%"
     }
   ],
   "updated_at": "2026-11-21T08:53:55Z"

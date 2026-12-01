@@ -1,7 +1,7 @@
 {
   "card_style_version": 8,
   "contributors_count": 1,
-  "description": "Evidence-based local audit and safe cleanup for hidden Unicode, provenance, and configured watermark signals.",
+  "description": "Evidence-based local auditing, normalization, and safe cleanup of hidden Unicode characters, provenance markers, and configured watermark signals. Available as a Python library and command-line tool.",
   "forks_count": 1,
   "language": "Python",
   "name": "UnicodeFix",
