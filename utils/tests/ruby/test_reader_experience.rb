@@ -413,16 +413,18 @@ class ReaderExperienceTest < Minitest::Test
     end
   end
 
-  def test_secrets_kit_catalog_status_matches_its_persistent_override
+  def test_secrets_kit_catalog_description_matches_its_persistent_override
     catalog = YAML.safe_load(File.read(File.join(ROOT, "html/_data/github_projects.yml"))).fetch("projects")
     sources = YAML.safe_load(File.read(File.join(ROOT, "html/_data/repos.yml"))).fetch("repositories")
-    actual = catalog.find { |project| project["name"] == "Secrets-Kit" }.fetch("description")
+    project = catalog.find { |entry| entry["name"] == "Secrets-Kit" }
+    actual = project.fetch("description")
     override = sources.find { |project| project["name"] == "Secrets-Kit" }.fetch("overrides").fetch("description")
     assert_equal override, actual
-    release = YAML.safe_load(File.read(File.join(ROOT, "html/_data/secrets_kit.yml")))
-    assert_includes actual, "Secrets Kit #{release.fetch('product_version')} is available"
+    assert_equal "public", project.fetch("visibility")
+    assert_includes actual, "Local-first credential management"
+    assert_includes actual, "Free, unlimited LAN peer-to-peer synchronization"
     assert_includes actual, "optional paid Remote Secret Sync"
-    refute_match(/public beta/i, actual)
+    refute_match(/\b(?:beta|pre[- ]?launch|coming soon)\b/i, actual)
   end
 
   def test_navigation_uses_configured_order_labels_and_existing_catalog_filters
@@ -656,14 +658,10 @@ if ENV["READER_SITE"]
       unicode = document("projects/UnicodeFix/2026/10/19/unicodefix-v2-0-2-one-command-for-text-and-images")
       assert_includes unicode.css(".post-update-notice a").map { |link| link["href"] }, release_url(latest_release_for("UnicodeFix"))
       assert_empty document("projects/LogGPT/2026/10/15/when-codex-turned-to-loggpt").css("aside[aria-label='Newer product release']")
-      {
-        "projects/extract-chat/2026/08/24/extract-chat-v0-6-0-loggpt-plus-archive-support" => "extract-chat",
-        "projects/TorchDevice/2025/03/05/new-0-0-05-torchdevice-release" => "TorchDevice",
-      }.each do |old_path, project|
-        notice = document(old_path).at_css("aside[aria-label='Newer product release']")
-        refute_nil notice, old_path
-        assert_includes notice.css("a").map { |link| link["href"] }, release_url(latest_release_for(project))
-      end
+      extract = document("projects/extract-chat/2026/08/24/extract-chat-v0-6-0-loggpt-plus-archive-support")
+      notice = extract.at_css("aside[aria-label='Newer product release']")
+      refute_nil notice
+      assert_includes notice.css("a").map { |link| link["href"] }, release_url(latest_release_for("extract-chat"))
       preview = document("projects/extract-chat/2026/11/20/extract-chat-1-0-0-native-macos-app")
       preview_date = Time.parse(preview.at_css(".dt-published")["datetime"])
       if latest_release_for("extract-chat").date <= preview_date
@@ -671,6 +669,15 @@ if ENV["READER_SITE"]
       else
         assert_includes preview.css(".post-update-notice a").map { |link| link["href"] }, release_url(latest_release_for("extract-chat"))
       end
+    end
+
+    def test_hidden_torchdevice_preserves_its_legacy_article_without_a_release_notice
+      path = "projects/TorchDevice/2025/03/05/new-0-0-05-torchdevice-release"
+      post = document(path)
+      assert_includes post.at_css("h1").text, "TorchDevice"
+      assert_equal "https://unixwzrd.ai/#{path}/", post.at_css('link[rel="canonical"]')["href"]
+      assert_empty post.css("aside[aria-label='Newer product release']")
+      assert_empty document("blog/all").css('.post-list a[href^="/projects/TorchDevice/"]')
     end
 
     def test_artex_repository_update_preserves_original_dates_urls_and_attribution_limits
@@ -1093,6 +1100,7 @@ if ENV["READER_SITE"]
     end
   end
 end
+
 
 
 

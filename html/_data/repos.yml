@@ -19,7 +19,7 @@ repositories:
     owner: unixwzrd
     overrides:
       title: "Secrets Kit"
-      description: "Local-first credential management for developers, applications, and AI agents. Free, unlimited LAN peer-to-peer synchronization, with optional paid end-to-end encrypted remote synchronization across networks."
+      description: "Local-first credential management for developers, applications, and AI agents. Free, unlimited LAN peer-to-peer synchronization, with optional paid Remote Secret Sync for end-to-end encrypted synchronization across networks."
       image_url: "/assets/images/projects/Secrets-Kit-Banner.png"
       banner_image_url: "/assets/images/projects/Secrets-Kit-Banner.png"
       visibility: public
@@ -120,4 +120,5 @@ repositories:
       description: "A data-driven look at the scope, impact, and damage of parental alienation to children, families, and society."
       image_url: "/assets/images/projects/PA-devastation-1.png"
       visibility: private
+
 

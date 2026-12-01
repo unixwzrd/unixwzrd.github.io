@@ -23,7 +23,7 @@ projects:
     owner: unixwzrd
     title: Secrets Kit
     description: |-
-      Local-first credential management for developers, applications, and AI agents. Free, unlimited LAN peer-to-peer synchronization, with optional paid end-to-end encrypted remote synchronization across networks.
+      Local-first credential management for developers, applications, and AI agents. Free, unlimited LAN peer-to-peer synchronization, with optional paid Remote Secret Sync for end-to-end encrypted synchronization across networks.
     image_url: /assets/images/projects/Secrets-Kit-Banner.png
     banner_image_url: /assets/images/projects/Secrets-Kit-Banner.png
     page_url: /projects/Secrets-Kit/
@@ -152,4 +152,5 @@ projects:
     banner_image_url: /assets/images/projects/PA-devastation-1.png
     page_url: /projects/PA-Awareness-1/
     visibility: private
+
 
