@@ -69,7 +69,7 @@ I primarily use Cursor. These products move rapidly, but Cursor has been the mos
 
 ### Cost Control, Memory and Caching
 
-- [Mnemosyne](https://mnemosyne.site/en/) - A universal memory layer for any AI agent. SQLite-backed, local-first, one pure-Python dependency. One pip install. That is all. May be condigured usig local embedding models, vector stores, and more. Woeks with Hermes Agent, Claude Code, Codex, Cursor, and more. When used with local embedding/classifier it cal be 100% local. 
+- [Mnemosyne](https://mnemosyne.site/en/) - A universal memory layer for any AI agent. SQLite-backed, local-first, one pure-Python dependency. One pip install. That is all. May be condigured usig local embedding models, vector stores, and more. Woeks with Hermes Agent, Claude Code, Codex, Cursor, and more. When used with local embedding/classifier it cal be 100% local.
 - [TiboTattle](https://tibotattle.com/) - TiboTattle is a local-first Mac app for understanding personal Codex usage. It estimates your seven-day allowance in API-equivalent terms, keeps its reset history, and shows uncertainty instead of filling gaps with guesses.
 
 ### Local AI and Security Tools
@@ -86,8 +86,8 @@ I primarily use Cursor. These products move rapidly, but Cursor has been the mos
 
 - [AssemblyAI](https://www.assemblyai.com/) - Speech to text. The best Speech to Text generation and more. I use this product for audio transcription for analyzing interpersonal dynamics to detect signs of parental alienation.
 - [Eleven Labs](https://try.elevenlabs.io/mhtozfq2gzjo) - My preferred Speech to text for meetings, calls, and other audio transcription. Mac Whisper also does soem of this, but I prefer Eleven Labs for the quality and accuracy, plus it has amazing noise cancellation for elimination of background noise.
-- [Mac Whisper](https://gumroad.com/a/948194915/ivpqk) - Speech to text for macOS, all local, no Internet connection required. Uses additional local models or external services for enhancing quality, allows custom prompts for specific use cases. There's a free version and the paid Pro version with lifetime upgrades included for $75. License works with all Apple devices - iOS, iPadOS, and macOS. No subscription required. As much as I like Willow Voice, I use this product for dictation, coding, and more. Works with any app you can type in.
-- [Willow Voice](https://willowvoice.com/?ref=MSULLIVAN1) - Lightning-fast speech-to-text with advanced spelling, grammar, and a self-learning dictionary. Integrates with any app, pairs great with Cursor and Windsurf. Free month of Pro with my link; free trial available-give it a spin!
+- [MacWhisper (affiliate link)](https://gumroad.com/a/948194915/ivpqk) - I use it for transcription and dictation on my Mac, and I may earn a commission if you buy through this link. It supports [batch transcription](https://docs.macwhisper.com/article/19-batch-transcription) and [speaker diarization](https://docs.macwhisper.com/article/32-automatic-speaker-recognition-in-macwhisper) (separating speakers) on-device with compatible local models. Once the model is downloaded, local transcription can run offline; [optional cloud integrations](https://docs.macwhisper.com/article/52-keeping-transcriptions-private) can send audio or transcripts off-device. There's a free version. As of December 1, 2026, the direct-download MacWhisper Pro license is listed at €64 one time with lifetime updates; check the price at checkout. The [App Store editions](https://docs.macwhisper.com/article/40-macwhisper-whisper-transcription-difference) have separate pricing and licensing.
+- [Willow Voice (referral link)](https://willowvoice.com/?ref=MSULLIVAN1) - Dictation with automatic punctuation, corrections, and a custom dictionary. Cloud dictation requires an internet connection, and Willow Voice is not local-only. Willow documents an optional [Offline Mode on Mac and iOS](https://willowvoice.com/blog/understanding-ai-voice-dictation); Windows currently uses cloud processing.
 
 ### Training and Tuning
 
@@ -100,7 +100,9 @@ I primarily use Cursor. These products move rapidly, but Cursor has been the mos
 
 ### International Resources
 
-- [Parental Alienation Study Group](https://www.pasg.info) - Parental Alienation Study Group, Inc (PASG), is a nonprofit international organization of mental health professionals, legal professionals, targeted parents and grandparents, and child and family advocates who are interested in the study of parental alienation. You may become a member here here: [Become a PASG Member](https://www.pasg.info/membership/).
+- [Parental Alienation Study Group (PASG)](https://www.pasg.info/) - An international nonprofit membership organization that supports research and education on parental alienation. Its [research database](https://www.pasg.info/parental-alienation-database) brings together articles, books, and related publications. Families, advocates, and professionals can find out [how to join PASG](https://www.pasg.info/membership/).
+- [Global Parental Alienation Survey 2026](https://charliemccready.com/pa-survey/) - Free report by Charlie McCready and Emma Godin on the experiences of people who reported being affected by parental alienation.
+- [Charlie McCready's website](https://charliemccready.com/) - McCready is a parental alienation coach and co-author of the 2026 survey. His site offers articles for parents navigating strained or lost contact with their children, along with information about his coaching programs.
 
 ### The United States
 
@@ -172,3 +174,4 @@ Legal services and eligibility vary by location. These directories provide infor
 - [Australia: Legal Assistance Services](https://www.ag.gov.au/legal-system/legal-assistance-services) - Official directory of legal-aid commissions and other assistance providers by state and territory.
 - [Canada: Provincial and Territorial Legal Aid Plans](https://canada.justice.gc.ca/eng/fund-fina/gov-gouv/aid-aide/index.html) - Official links to legal-aid services administered by each province and territory.
 - [United Kingdom: Check if You Can Get Legal Aid](https://www.gov.uk/legal-aid/check-legal-aid) - Official eligibility checker and guidance for obtaining legal aid.
+

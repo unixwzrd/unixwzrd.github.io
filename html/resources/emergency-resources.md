@@ -5,18 +5,16 @@ permalink: /resources/emergency-resources/
 redirect_from:
   - /emergency-resources/
 image: /assets/images/default-og-image.png
-excerpt: "A comprehensive list of emergency resources and contact numbers by country."
+excerpt: "Emergency and crisis-support contacts for selected countries, plus international directories."
 ---
 
-#### If you or someone you know is in immediate danger or experiencing a crisis, **Emergency Services (Police/Ambulance)** for your country or **nearest Emergency Room** immediately.
+**If you or someone else is in immediate danger, call the local emergency service where you are.**
 
-Use the table below to find your country's emergency or crisis services.
+Use the country you are currently in, not the country where you normally live. If it is not listed, check local authorities for the emergency information. There is no single emergency number that works everywhere.
 
-If your country is not listed, dial your local emergency number or visit [National Suicide Hotline List](https://www.opencounseling.com/suicide-hotlines) for a list of national suicide hotlines.
+The international directories can help locate crisis support by country. They are not emergency dispatch services.
 
-If you are unsure, use the Global / International section first.
-
-# Emergency Resources by Country
+## Emergency Resources by Country
 
 <table>
   <thead>
@@ -97,3 +95,4 @@ If you are unsure, use the Global / International section first.
 _Note_: In case of a mental health emergency, please **seek immediate professional help.**
 
 _Note_: If you notice any information missing or inaccurate on this page, please [contact us](/contact/).
+

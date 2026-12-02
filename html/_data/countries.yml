@@ -1,8 +1,8 @@
 countries:
-  - name: "Global / International"
+  - name: "International support directories"
     services:
-      - { service: "Emergency Number (Most Countries)", type: "phone", number: "112", display: "112" }
-      - { service: "Befrienders Worldwide", type: "url", url: "https://www.befrienders.org/find-help/find-local-befrienders" }
+      - { service: "Find A Helpline", type: "url", url: "https://findahelpline.com/" }
+      - { service: "Befrienders Worldwide", type: "url", url: "https://befrienders.org/" }
 
   - name: "USA"
     services:
@@ -15,6 +15,7 @@ countries:
           - { type: "sms", number: "988", message: "HELP", display: "Text HELP to 988" }
 
       - { service: "Crisis Text Line", type: "sms", number: "741741", message: "HOME", display: "Text HOME to 741741" }
+      - { service: "Lifeline Chat", type: "url", url: "https://988lifeline.org/chat" }
 
   - name: "Canada"
     services:
@@ -43,6 +44,8 @@ countries:
 
   - name: "Australia"
     services:
+      # Checked 2026-12-01: https://www.infrastructure.gov.au/media-communications/phone/triple-zero
+      - { service: "Emergency Services (Police, Fire, Ambulance)", type: "phone", number: "000", display: "000" }
       - { service: "Lifeline Australia", type: "phone", number: "131114", display: "13 11 14" }
       - { service: "Lifeline Text", type: "sms", number: "0477131114", message: "HELP", display: "Text HELP to 0477 13 11 14" }
       - { service: "Beyond Blue", type: "phone", number: "1300224636", display: "1300 22 4636" }
@@ -52,9 +55,10 @@ countries:
       - { service: "Emergency Services", type: "phone", number: "111", display: "111" }
       - { service: "Lifeline Aotearoa", type: "phone", number: "0800543354", display: "0800 543 354" }
 
-  - name: "European Union (General)"
+  - name: "European Union"
     services:
-      - { service: "Emergency Services", type: "phone", number: "112", display: "112" }
+      # Checked 2026-12-01: https://digital-strategy.ec.europa.eu/en/policies/112
+      - { service: "EU-wide Emergency Services (Police, Fire, Ambulance)", type: "phone", number: "112", display: "112" }
 
   - name: "Germany"
     services:
@@ -68,17 +72,23 @@ countries:
 
   - name: "Japan"
     services:
-      - { service: "Emergency Services", type: "phone", number: "119", display: "119" }
+      # Checked 2026-12-01: https://www.jnto.go.jp/emergency/index.html
+      - { service: "Police Emergencies", type: "phone", number: "110", display: "110" }
+      - { service: "Fire and Emergency Ambulance", type: "phone", number: "119", display: "119" }
       - { service: "Tell Lifeline", type: "phone", number: "0357740992", display: "03 5774 0992" }
 
   - name: "India"
     services:
+      # Checked 2026-12-01: https://www.mha.gov.in/emergency-response-support-system-erss
+      - { service: "Unified Emergency Response (Police, Fire, Ambulance)", type: "phone", number: "112", display: "112" }
       - { service: "National Mental Health Helpline (Kiran)", type: "phone", number: "18005990019", display: "1800-599-0019" }
       - { service: "Snehi Foundation", type: "phone", number: "912227726771", display: "+91 22 2772 6771" }
 
   - name: "Singapore"
     services:
-      - { service: "Emergency Services", type: "phone", number: "999", display: "999" }
+      # Checked 2026-12-01: https://www.police.gov.sg/contact-us and https://www.scdf.gov.sg/
+      - { service: "Police Emergencies", type: "phone", number: "999", display: "999" }
+      - { service: "Fire and Emergency Ambulance", type: "phone", number: "995", display: "995" }
       - { service: "Samaritans of Singapore", type: "phone", number: "1767", display: "1767" }
 
   - name: "Philippines"
@@ -93,15 +103,16 @@ countries:
 
   - name: "Brazil"
     services:
-      - { service: "Emergency Services", type: "phone", number: "190", display: "190" }
+      # Checked 2026-12-01: https://www.gov.br/mcom/pt-br/noticias/2026/setembro/emergencia-voce-sabe-para-quem-ligar-quando-precisa-de-ajuda/
+      - { service: "Police Emergencies (Polícia Militar)", type: "phone", number: "190", display: "190" }
+      - { service: "Emergency Ambulance (SAMU)", type: "phone", number: "192", display: "192" }
+      - { service: "Fire and Rescue", type: "phone", number: "193", display: "193" }
       - { service: "Centro de Valorização da Vida (CVV)", type: "phone", number: "188", display: "188" }
 
   - name: "South Africa"
     services:
-      - { service: "Emergency Services", type: "phone", number: "10111", display: "10111" }
+      # Checked 2026-12-01: https://www.saps.gov.za/services/cc_10111.php and https://www.westerncape.gov.za/health-wellness/service/accessing-health-services
+      - { service: "Police Emergencies", type: "phone", number: "10111", display: "10111" }
+      - { service: "Emergency Ambulance", type: "phone", number: "10177", display: "10177" }
       - { service: "Lifeline Southern Africa", type: "phone", number: "0861322322", display: "0861 322 322" }
 
-  - name: "Online / Chat-Based Support"
-    services:
-      - { service: "Crisis Text Line", type: "sms", number: "741741", message: "HOME", display: "Text HOME to 741741" }
-      - { service: "Lifeline Chat", type: "url", url: "https://988lifeline.org/chat" }
