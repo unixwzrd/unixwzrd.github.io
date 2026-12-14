@@ -14,13 +14,14 @@ For another canvas size, scale these dimensions and margins uniformly by `min(wi
 
 ## Compositing
 
-Use the deterministic native macOS compositor, which reads the original banner and does not call an image-generation API:
+Use the deterministic Python/Pillow compositor, which reads the original banner and does not call an image-generation API. Pillow is included in the website's `requirements.txt`; use the normal website Python environment. No Swift toolchain or macOS-specific frameworks are required:
 
 ```bash
-swift utils/bin/compose-secrets-kit-hero.swift input-hero.png output-hero.png
+python utils/bin/compose_secrets_kit_hero.py input-hero.png output-hero.png
 ```
 
 The input and output must be different files. Preserve the original hero until the new version is reviewed, then replace only the intended asset. This compositor is for a clean, reserved corner or for replacing an existing generated inset wholly contained by the frame; it does not remove graphics outside that rectangle. Check those boundaries before applying it to a different hero.
 
 Verify the result at full resolution and in the real post at desktop and phone widths. Keep the original branding image unchanged, and retain the image-generation prompt separately from the compositing specifications. The article text and publication state are not changed by an image revision.
+
 

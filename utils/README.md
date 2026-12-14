@@ -65,7 +65,7 @@ Commit the consolidation as one coherent change: canonical implementation files,
 | [`bin/article_tts.py`](bin/article_tts.py) | Python implementation behind the `article-tts` command. |
 | [`bin/backfill_short_url_front_matter.rb`](bin/backfill_short_url_front_matter.rb) | Checks or backfills short-link metadata in opted-in posts/pages; use `--check` for read-only verification. |
 | [`bin/check_nested_slashless_links.py`](bin/check_nested_slashless_links.py) | Finds nested links that omit expected trailing slashes. |
-| [`bin/compose-secrets-kit-hero.swift`](bin/compose-secrets-kit-hero.swift) | Native macOS hero compositor: `swift utils/bin/compose-secrets-kit-hero.swift INPUT_HERO OUTPUT_PNG`. Reads the original Secrets Kit banner and writes a separate PNG with proportional lower-right branding; preserves the input and makes no API calls. Requires Swift and macOS frameworks; see the [hero branding standard](../docs/publication/secrets-kit-hero-standard.md) for crop and placement geometry. |
+| [`bin/compose_secrets_kit_hero.py`](bin/compose_secrets_kit_hero.py) | Python/Pillow hero compositor: `python utils/bin/compose_secrets_kit_hero.py INPUT_HERO OUTPUT_PNG`. Reads the original Secrets Kit banner and writes a separate PNG with proportional lower-right branding; preserves the input and makes no API calls. Uses the normal website Python environment, with no compiled-language build requirement; see the [hero branding standard](../docs/publication/secrets-kit-hero-standard.md) for crop and placement geometry. |
 | [`bin/fetch_og.py`](bin/fetch_og.py) | Fetches project OpenGraph/repository metadata and updates generated project data; network access and source edits are expected. |
 | [`bin/fix_all_frontmatter.py`](bin/fix_all_frontmatter.py) | Bulk front-matter repair helper; mutates matching source files, so review scope and diff first. |
 | [`bin/fix_broken_links.py`](bin/fix_broken_links.py) | Applies configured broken-link corrections to site source; review before accepting changes. |
@@ -129,6 +129,7 @@ These suites are invoked through `utils/bin/check-site test`; do not use the man
 | [`tests/python/test_article_tts.py`](tests/python/test_article_tts.py) | Article extraction, chunking, and TTS helper behavior. |
 | [`tests/python/test_artifacts.py`](tests/python/test_artifacts.py) | Artifact reporting, manifest validation, and cleanup safety guards. |
 | [`tests/python/test_browser_run.py`](tests/python/test_browser_run.py) | Browser URL policy, owned-session lifecycle, and retained evidence behavior. |
+| [`tests/python/test_compose_secrets_kit_hero.py`](tests/python/test_compose_secrets_kit_hero.py) | Original-artwork crop, proportional branding placement, unchanged scene pixels, and input-preservation guards. |
 | [`tests/python/test_fetch_og.py`](tests/python/test_fetch_og.py) | OpenGraph/project metadata fetch behavior. |
 | [`tests/python/test_site_reliability_monitor.py`](tests/python/test_site_reliability_monitor.py) | Reliability monitoring logic. |
 | [`tests/python/test_tooling_layout.py`](tests/python/test_tooling_layout.py) | Canonical tool layout and catalog coverage. |
@@ -172,6 +173,7 @@ The only automatically reportable browser-output locations are `output/playwrigh
 - [Deployment](../docs/guides/deployment.md)
 - [Environment setup](../docs/guides/environment-setup.md)
 - [Maintenance](../docs/guides/maintenance.md)
+
 
 
 
