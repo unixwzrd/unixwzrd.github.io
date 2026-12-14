@@ -12,6 +12,7 @@ require "nokogiri"
 require "open3"
 require "uri"
 require "yaml"
+require "digest"
 require_relative "../../../html/_plugins/article_toc_filter"
 
 class ReaderExperienceTest < Minitest::Test
@@ -558,6 +559,45 @@ class ReaderExperienceTest < Minitest::Test
     end
   end
 
+  def test_source_link_checker_resolves_republished_project_posts_and_redirects
+    checker = File.join(ROOT, "utils/bin/checks/04_link_checker.sh")
+    Dir.mktmpdir("source-link-check-", TEMP) do |directory|
+      source = File.join(directory, "html")
+      FileUtils.mkdir_p(File.join(source, "projects/Example/_posts"))
+      FileUtils.mkdir_p(File.join(source, "_plugins"))
+      %w[00_project_post_permalink.rb 01_short_link_injector.rb case_preserving_permalinks.rb].each do |plugin|
+        FileUtils.cp(File.join(ROOT, "html/_plugins", plugin), File.join(source, "_plugins", plugin))
+      end
+      File.write(File.join(directory, "_config.yml"), YAML.dump("source" => "html", "url" => "https://example.test"))
+      basis = "/projects/Example/_posts/2026-09-08-original-name.md"
+      metadata = {
+        "title" => "Revised title", "date" => "2026-12-14", "category" => "Example",
+        "categories" => ["technology"], "permalink_slug" => "frozen-slug",
+        "legacy_project_permalink" => "/projects/Example/2026/09/08/original-name/",
+        "short_link_basis" => basis,
+      }
+      File.write(File.join(source, basis.delete_prefix("/")), YAML.dump(metadata) + "---\nExample post.\n")
+      code = Digest::SHA256.hexdigest("https://unixwzrd.ai#{basis}")[0, 10]
+      index = File.join(source, "index.md")
+      File.write(index, <<~MARKDOWN)
+        ---
+        permalink: /
+        ---
+        [Current article](/projects/Example/2026/12/14/frozen-slug/)
+        [Old article](/projects/Example/2026/09/08/original-name/)
+        [Short link](/s/#{code}/)
+      MARKDOWN
+      environment = { "BUNDLE_GEMFILE" => File.join(ROOT, "Gemfile") }
+      output, error, status = Open3.capture3(environment, "bash", checker, chdir: directory)
+      assert status.success?, output + error
+
+      File.open(index, "a") { |file| file.puts "[Missing article](/projects/Example/2026/12/14/missing/)" }
+      output, error, status = Open3.capture3(environment, "bash", checker, chdir: directory)
+      refute status.success?, output + error
+      assert_includes output, "Broken link in html/index.md: /projects/Example/2026/12/14/missing/"
+    end
+  end
+
   def test_permalink_checker_excludes_asset_labs_but_not_real_pages
     Dir.mktmpdir("permalink-check-", TEMP) do |directory|
       FileUtils.mkdir_p(File.join(directory, "html/assets/example-lab/site"))
@@ -1100,6 +1140,7 @@ if ENV["READER_SITE"]
     end
   end
 end
+
 
 
 

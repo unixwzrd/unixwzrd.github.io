@@ -24,6 +24,9 @@ if ! bundle exec ruby -rjekyll -rpathname -e '
   }))
   site.reset
   site.read
+  # Apply the URL rules normally run by the project-permalink generator.
+  ProjectPostPermalink.apply_to_site!(site)
+  ShortLinkInjector.inject!(site)
   (site.pages + site.collections.values.flat_map(&:docs)).each do |document|
     source = Pathname.new(File.expand_path(document.path, site.source)).relative_path_from(Pathname.pwd)
     ([document.url] + Array(document.data["redirect_from"])).each do |url|
@@ -314,3 +317,4 @@ if [ -s "$ORPHAN_PAGES" ]; then
 fi
 
 exit 0
+

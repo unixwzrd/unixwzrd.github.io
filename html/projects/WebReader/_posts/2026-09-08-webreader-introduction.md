@@ -2,11 +2,13 @@
 short_link_basis: "/projects/WebReader/_posts/2026-09-08-webreader-introduction.md"
 short_url: "https://unixwzrd.ai/s/9de0be2ea2/"
 permalink_slug: "webreader-introduction"
+legacy_project_permalink: "/projects/WebReader/2026/09/08/webreader-introduction/"
 layout: post
 title: "WebReader: From Safari Proofreading to a Mac Speech App"
-date: 2026-09-08
+date: 2026-12-14
 last_modified_at: 2026-12-14
 category: WebReader
+categories: [technology]
 content_type: introduction
 tags: [tts, local-first, macos, developer-tools]
 excerpt: "WebReader started as a Safari proofreading tool. It now reads documents and selected text, runs its own speech engine on the Mac, and can speak for other apps."
@@ -51,4 +53,5 @@ The Mac app and Safari extension are in release testing for Apple Silicon on mac
 The original proofreading test still holds up. When I hear an awkward sentence halfway through a draft, I want to be able to pause, fix it, and keep reading. That's what I want WebReader to get right whether the text came from a browser tab, a document, or another app.
 
 [WebReader project page](/projects/WebReader/) · [Source and setup on GitHub](https://github.com/unixwzrd/WebReader)
+
 

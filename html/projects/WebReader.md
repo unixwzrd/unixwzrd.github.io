@@ -37,7 +37,8 @@ WebReader for Safari is still young. It began as a personal proofreading tool, a
 - [WebReader for Safari on GitHub](https://github.com/unixwzrd/WebReader)
 - [Privacy Policy](/Policies/Privacy_WebReader/)
 - [WebReader Support](/contact/)
-- [The original WebReader for Safari introduction](/projects/WebReader/2026/09/08/webreader-introduction/)
+- [WebReader: from Safari proofreading to a Mac speech app](/projects/WebReader/2026/12/14/webreader-introduction/)
 
 Project updates appear below as the reader develops.
+
 

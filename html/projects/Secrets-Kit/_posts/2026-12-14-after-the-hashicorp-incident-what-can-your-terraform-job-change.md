@@ -8,8 +8,7 @@ permalink_slug: after-the-hashicorp-incident-what-can-your-terraform-job-change
 short_link_basis: "/projects/Secrets-Kit/_posts/2026-12-14-after-the-hashicorp-incident-what-can-your-terraform-job-change.md"
 short_url: "https://unixwzrd.ai/s/8f9d5e6cec/"
 tags: [security, secrets-management, local-first]
-published: false
-preview_list: true
+published: true
 excerpt: "Stopping a deployment job and revoking its access are different operations. HashiCorp's disclosures make that distinction worth testing before you need it."
 image:
   path: /assets/images/blog/secrets-kit/hashicorp-terraform-hero.png
@@ -58,4 +57,5 @@ Remote Secret Sync forwards encrypted changes between authorized peers. An unava
 Before choosing where a secret lives, find out who can use it, what it permits, and who can turn that permission off.
 
 [When do two machines need Remote Secret Sync?](https://unixwzrd.ai/projects/Secrets-Kit/remote-sync/)
+
 
