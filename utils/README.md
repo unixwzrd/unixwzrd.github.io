@@ -65,6 +65,7 @@ Commit the consolidation as one coherent change: canonical implementation files,
 | [`bin/article_tts.py`](bin/article_tts.py) | Python implementation behind the `article-tts` command. |
 | [`bin/backfill_short_url_front_matter.rb`](bin/backfill_short_url_front_matter.rb) | Checks or backfills short-link metadata in opted-in posts/pages; use `--check` for read-only verification. |
 | [`bin/check_nested_slashless_links.py`](bin/check_nested_slashless_links.py) | Finds nested links that omit expected trailing slashes. |
+| [`bin/compose-secrets-kit-hero.swift`](bin/compose-secrets-kit-hero.swift) | Native macOS hero compositor: `swift utils/bin/compose-secrets-kit-hero.swift INPUT_HERO OUTPUT_PNG`. Reads the original Secrets Kit banner and writes a separate PNG with proportional lower-right branding; preserves the input and makes no API calls. Requires Swift and macOS frameworks; see the [hero branding standard](../docs/publication/secrets-kit-hero-standard.md) for crop and placement geometry. |
 | [`bin/fetch_og.py`](bin/fetch_og.py) | Fetches project OpenGraph/repository metadata and updates generated project data; network access and source edits are expected. |
 | [`bin/fix_all_frontmatter.py`](bin/fix_all_frontmatter.py) | Bulk front-matter repair helper; mutates matching source files, so review scope and diff first. |
 | [`bin/fix_broken_links.py`](bin/fix_broken_links.py) | Applies configured broken-link corrections to site source; review before accepting changes. |
@@ -171,6 +172,8 @@ The only automatically reportable browser-output locations are `output/playwrigh
 - [Deployment](../docs/guides/deployment.md)
 - [Environment setup](../docs/guides/environment-setup.md)
 - [Maintenance](../docs/guides/maintenance.md)
+
+
 
 
 
