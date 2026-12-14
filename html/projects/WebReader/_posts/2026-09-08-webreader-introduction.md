@@ -3,13 +3,18 @@ short_link_basis: "/projects/WebReader/_posts/2026-09-08-webreader-introduction.
 short_url: "https://unixwzrd.ai/s/9de0be2ea2/"
 permalink_slug: "webreader-introduction"
 layout: post
-title: "Introducing WebReader for Safari: Listen to the Web Through Your Own TTS"
+title: "WebReader: From Safari Proofreading to a Mac Speech App"
 date: 2026-09-08
+last_modified_at: 2026-12-14
 category: WebReader
 content_type: introduction
 tags: [tts, local-first, macos, developer-tools]
-excerpt: "WebReader for Safari turns selected text or complete Safari articles into temporary speech through a local TTS system that remains under your control."
-image: /assets/images/projects/WebReader/webreader-banner.png
+excerpt: "WebReader started as a Safari proofreading tool. It now reads documents and selected text, runs its own speech engine on the Mac, and can speak for other apps."
+image:
+  path: /assets/images/projects/WebReader/webreader-introduction-hero.jpg
+  width: 1672
+  height: 941
+  alt: "A blue speech waveform runs between an open book and a laptop beside marked-up pages, with a small WebReader badge in the lower-right corner."
 published: true
 ---
 
@@ -19,44 +24,31 @@ I did not set out to build another browser extension. I was proofreading a long 
 
 The first helper worked only on my own site. That solved the immediate problem, but it also made the limitation hard to ignore. I read documentation, project pages, news, and long-form articles in the same browser. I wanted to select a passage on any of those pages, press Play, and hear it through the TTS system I was already operating.
 
-That small detour became **WebReader for Safari**.
+That small detour became **WebReader**. Safari was the first place I needed it. Over the past couple of weeks, the app has grown into something I can use to read documents, listen to selected text from other Mac apps, and generate speech for another application.
 
-## The Useful Part Is the Boundary
+## What Happens When You Press Play
 
-WebReader for Safari is not a speech engine. It is the browser-facing part of a local speech pipeline.
+Pressing the Safari toolbar button opens a small player on the page. Selected text comes first. I can also start near the cursor, choose a section, or let WebReader find the main article. Web pages can contain enough menus, ads, and footer material to turn a five-minute article into a recital of somebody's entire navigation system. WebReader uses Mozilla Readability and some additional filtering to pick out the prose. I can preview the text before playing it.
 
-The Safari extension finds the article, strips away the usual page furniture, and decides what should be read. Selected text wins. If I have not selected anything, I can place the cursor in the article and continue from there. If neither applies, WebReader for Safari reads the detected article from the beginning.
+The first version handed that text to my existing speech setup. Now the extension hands it to the WebReader Mac app, which runs the voice I've selected and handles playback. The player stays on the page, and the app discards temporary audio after ordinary playback. On Replika, I can turn on automatic reading for new replies.
 
-The extension sends that text to a loopback-only relay, which passes it to the TTS Bridge managed by [LLM-Ops-Kit](/projects/LLM-Ops-Kit/). The bridge calls the speech engine configured behind it. That gives the browser one stable local interface without baking a particular model, provider, voice, or private deployment into the extension.
+## A Voice I Can Use Offline
 
-The ordinary playback path does not create an audio library behind my back. Synthesized audio stays in memory and disappears when playback is finished. Saving a narrated article can be a separate, explicit workflow later; it should not be an accidental side effect of pressing Play.
+Installed Mac voices work offline. WebReader also has its own Swift speech engine, which runs Qwen3-TTS Base on Apple Silicon using Apple frameworks. Once the model is installed, I can clone a voice on the Mac from a reference recording, with or without a matching transcript. A named preset keeps the voice, tuning, and pronunciation dictionary together. That comes in handy when I want a familiar voice to pronounce names or technical terms a particular way.
 
-## Reading the Article, Not the Website
+I can also choose OpenAI, ElevenLabs, Azure Speech, or a compatible endpoint. WebReader asks for permission before sending text to a remote destination. When I choose a remote preset, the text goes to that provider and the audio comes back to WebReader.
 
-Getting audio back from a TTS endpoint was the easy part. Deciding what to send was more interesting.
+## Reading Beyond Safari
 
-Web pages contain menus, buttons, advertisements, forms, comments, related stories, and enough footer material to turn a five-minute article into a recital of somebody's entire navigation system. WebReader for Safari uses Mozilla Readability to identify the main article and then applies additional filtering before it sends anything to speech.
+I can paste a draft into WebReader, select a passage in Mail and use **Read Selection with WebReader**, or open a text file, text-bearing PDF, DRM-free EPUB, or exported email. For a longer document, I can follow the highlighted paragraph and come back to where I left off. It's the same player and the same set of voices I use in Safari.
 
-That filtering is intentionally practical rather than magical. If I select text, WebReader for Safari reads exactly that passage. If I ask for the article, it tries to give me the title and prose while leaving the machinery of the page alone.
+The app can also expose a speech endpoint. A script or another app can send it text, ask WebReader to play through the Mac's speakers, or receive audio for its own player. That makes the voice useful in an application that knows how to send text but has its own ideas about how to play it. I can keep access on the Mac or explicitly enable it for the local network.
 
-## A Small Player That Stays Out of the Way
+## Where It Stands
 
-Pressing the Safari toolbar button adds a compact player to the current page. It has Restart, Play, Pause, Stop, and Hide controls. Restart returns to the detected title, while Play respects a selection or cursor position when one is available.
+The Mac app and Safari extension are in release testing for Apple Silicon on macOS 14 or later. Native cloning works, and I'm still working on the pauses between passages during long Qwen readings. I also want the Connections screen to make it obvious how to turn on speech access and copy the address. The separately installed Codex companion is in testing.
 
-Safari also introduced a useful engineering wrinkle. Some sites use a Content Security Policy that blocks the usual `blob:` media path even when the relay has returned perfectly valid audio. WebReader for Safari detects that case and falls back to decoded, in-memory Web Audio playback. The page's policy remains in force, and the reader still gets to speak.
+The original proofreading test still holds up. When I hear an awkward sentence halfway through a draft, I want to be able to pause, fix it, and keep reading. That's what I want WebReader to get right whether the text came from a browser tab, a document, or another app.
 
-## Local First Does Not Mean One Giant Program
+[WebReader project page](/projects/WebReader/) · [Source and setup on GitHub](https://github.com/unixwzrd/WebReader)
 
-The source repository contains the extension, generated Safari wrapper, local relay, tests, icons, and its pinned Readability library. It does not copy [LLM-Ops-Kit](/projects/LLM-Ops-Kit/) into the tree or bundle a TTS model.
-
-The supported runtime does depend on [LLM-Ops-Kit](https://github.com/unixwzrd/LLM-Ops-Kit) for the managed TTS Bridge. The actual speech engine, models, voices, and any authorized voice-reference material remain separately owned. I prefer that arrangement because each part has a job I can explain, test, replace, and operate without pretending the whole chain is one application.
-
-## Current State
-
-WebReader for Safari currently supports selected-text playback, cursor-aware starts, complete-article reading, temporary in-memory audio, active-tab permission, and the restrictive-site playback fallback in Safari. It is a working personal tool and an early public project, not a claim that every page on the web has suddenly become well-structured.
-
-## Next Work
-
-The immediate work is mostly about making the reader more comfortable to use across a wider range of real pages while keeping the interface small. Provider configuration and saved narration are natural directions, but they should preserve the boundary that made the first version useful: the browser chooses and plays clean text, while the speech and operations layers remain replaceable services.
-
-The source and setup instructions are available in the [WebReader for Safari repository](https://github.com/unixwzrd/WebReader). The [WebReader for Safari project page](/projects/WebReader/) will collect future updates.
