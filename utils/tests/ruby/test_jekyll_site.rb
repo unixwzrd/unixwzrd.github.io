@@ -7,11 +7,36 @@ require "jekyll"
 require "minitest/autorun"
 require "open3"
 require "tmpdir"
+require "yaml"
 require_relative "../../../html/_plugins/set_production_url"
 
 class JekyllSiteTest < Minitest::Test
   ROOT = File.expand_path("../../..", __dir__)
   SCRIPT = File.join(ROOT, "utils/bin/jekyll-site")
+
+  def test_pages_deployment_waits_for_a_separate_build_and_upload_job
+    workflow = YAML.safe_load_file(File.join(ROOT, ".github/workflows/jekyll.yml"))
+    jobs = workflow.fetch("jobs")
+    build = jobs.fetch("build")
+    deploy = jobs.fetch("deploy")
+    upload = build.fetch("steps").find { |step| step["uses"].to_s.start_with?("actions/upload-pages-artifact@") }
+    refute_nil upload
+    assert_equal "./_site", upload.fetch("with").fetch("path")
+    refute build.fetch("steps").any? { |step| step["uses"].to_s.start_with?("actions/deploy-pages@") }
+    assert_equal "read", build.fetch("permissions").fetch("contents")
+    refute_equal "write", build.fetch("permissions")["id-token"]
+    assert_equal "build", deploy.fetch("needs")
+    assert_equal "github-pages", deploy.fetch("environment").fetch("name")
+    assert_equal "${{ steps.deployment.outputs.page_url }}", deploy.fetch("environment").fetch("url")
+    assert_equal "write", deploy.fetch("permissions").fetch("pages")
+    assert_equal "write", deploy.fetch("permissions").fetch("id-token")
+    steps = deploy.fetch("steps")
+    assert_equal 1, steps.length, "Retrying deployment must not upload another artifact"
+    assert steps.first.fetch("uses").start_with?("actions/deploy-pages@")
+    assert_equal "deployment", steps.first.fetch("id")
+    assert_equal "pages", workflow.fetch("concurrency").fetch("group")
+    assert_equal false, workflow.fetch("concurrency").fetch("cancel-in-progress")
+  end
 
   def test_wrapper_syntax_help_and_invalid_lan_arguments
     output, status = Open3.capture2e("bash", "-n", SCRIPT)
@@ -92,6 +117,7 @@ class JekyllSiteTest < Minitest::Test
     end
   end
 end
+
 
 
 
