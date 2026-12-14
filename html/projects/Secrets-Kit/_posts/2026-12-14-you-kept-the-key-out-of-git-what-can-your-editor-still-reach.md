@@ -8,8 +8,7 @@ permalink_slug: you-kept-the-key-out-of-git-what-can-your-editor-still-reach
 short_link_basis: "/projects/Secrets-Kit/_posts/2026-12-14-you-kept-the-key-out-of-git-what-can-your-editor-still-reach.md"
 short_url: "https://unixwzrd.ai/s/7f7a0ae780/"
 tags: [security, secrets-management, developer-tools, local-first]
-published: false
-preview_list: true
+published: true
 excerpt: "GitHub's account of a token stolen through an editor extension raises a different question from a leaked key in source code: what can programs on your workstation reach?"
 image:
   path: /assets/images/blog/secrets-kit/clean-repo-exposed-token-hero.png
@@ -53,4 +52,5 @@ Secrets Kit helps keep selected credentials out of scripts. I would not claim it
 In our PostgreSQL example, the password stays out of the script and command arguments, but `psql` receives it in its environment. The parent environment passes through too. That is credential handoff, not process isolation. The walkthrough demonstrates a local command, not a scheduled export or remote synchronization.
 
 [Run a PostgreSQL job without putting its password in the script.](/projects/Secrets-Kit/2026/11/27/run-a-postgresql-job-without-putting-its-password-in-the-script/)
+
 
