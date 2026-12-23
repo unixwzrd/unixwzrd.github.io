@@ -791,7 +791,7 @@ if ENV["READER_SITE"]
       assert_equal 1, toc.length
       refute toc.first.key?("open"), "The shared On this page index must start collapsed"
       sections = content.css("h2[id]").map { |heading| "##{heading['id']}" }
-      assert_equal 8, sections.length
+      assert_equal 9, sections.length
       assert_equal sections, toc.first.css("nav a").map { |link| link["href"] }
       images = content.css("figure.project-screenshot img")
       assert_equal 35, images.length
@@ -880,10 +880,35 @@ if ENV["READER_SITE"]
         assert_includes link["rel"].split, "noreferrer"
       end
       assert_equal 5, content.css("figure.project-screenshot").length
-      ["Apple silicon", "macOS 14", "App Store review", "View CSS", "Save As", "Choose CSS", "not Markdown", "Original input files are not modified"].each do |text|
+      ["Apple silicon", "macOS 14", "not yet available on the App Store", "View CSS", "Save As", "Choose CSS", "not Markdown", "Original input files are not modified"].each do |text|
         assert_includes content.text, text
       end
       assert_empty content.css("script, iframe, button")
+    end
+
+    def test_conversation_products_share_current_routes_without_exposing_launch_preview
+      store = "https://apps.apple.com/us/app/loggpt/id6743342693"
+      loggpt = document("projects/LogGPT")
+      assert loggpt.at_css(".page-header a[href='#{store}']")
+      assert loggpt.at_css(".project-intro a[href='#{store}']")
+      assert document("projects").at_css("a[href='#{store}']")
+      assert loggpt.at_css(".project-intro a[href='/projects/extract-chat/']")
+      assert document("projects/extract-chat").at_css(".project-intro a[href='/projects/LogGPT/']")
+
+      guide = document("projects/LogGPT/ios-guide")
+      mac = document("projects/extract-chat/macos")
+      [guide, mac].each do |page|
+        assert page.at_css("h2#can-i-save-a-pdf")
+        assert_includes page.text, "LogGPT does not export PDF"
+      end
+      assert guide.at_css("a[href='/projects/extract-chat/macos/#can-i-save-a-pdf']")
+      assert_nil guide.at_css("#export-from-claude")
+      assert_nil mac.at_css("#review-the-new-reading-view")
+      slug = "carry-an-ai-conversation-into-a-new-chat"
+      refute File.exist?(File.join(ROOT, "projects/LogGPT/2026/12/17", slug, "index.html"))
+      %w[projects/LogGPT projects/extract-chat blog].each do |path|
+        assert_empty document(path).css("a[href*='#{slug}']")
+      end
     end
 
     def test_extract_chat_policies_are_public_and_linked_from_the_index_and_product
@@ -1140,6 +1165,7 @@ if ENV["READER_SITE"]
     end
   end
 end
+
 
 
 

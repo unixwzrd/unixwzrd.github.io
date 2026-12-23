@@ -204,7 +204,9 @@ sitemap: false
 
         try {
           const diagramUrl = new URL(source, window.location.origin);
-          if (diagramUrl.origin !== window.location.origin || !diagramUrl.pathname.toLowerCase().endsWith('.svg')) {
+          const path = diagramUrl.pathname.toLowerCase();
+          const supported = path.endsWith('.svg') || (path.startsWith('/assets/images/') && path.endsWith('.webp'));
+          if (diagramUrl.origin !== window.location.origin || !supported) {
             throw new Error('Invalid diagram URL');
           }
           image.src = diagramUrl.href;
@@ -245,3 +247,4 @@ sitemap: false
     </script>
   </body>
 </html>
+

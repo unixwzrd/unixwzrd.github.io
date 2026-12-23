@@ -3,27 +3,30 @@ layout: project
 title: "Extract Chat"
 category: extract-chat
 project_intro: |
-  Extract Chat converts supported conversation JSON, LogGPT `.lgpt` files, and ZIP archives into readable Markdown or HTML. Processing runs locally, with references to available artifacts preserved in the extracted output.
+  Turn an export from [LogGPT](/projects/LogGPT/) into a conversation you can read, search, and reuse. Extract Chat converts supported JSON, `.lgpt`, and ZIP archives locally into HTML or Markdown and links to available files.
 
-  [See Extract Chat for macOS in action](/projects/extract-chat/macos/), including drag-and-drop conversion, batch processing, and customizable HTML styling. For the command-line tool, start with the [installation and usage instructions](https://github.com/unixwzrd/extract-chat#readme).
+  [See the Mac walkthrough](/projects/extract-chat/macos/) for drag-and-drop conversion, batches, and custom HTML styling. The native converter targets Apple silicon Macs running macOS 14 or later and is not yet available on the App Store. It is a separate app from the LogGPT Safari extension.
 image: /assets/images/projects/extract-chat-banner.png
 permalink: /projects/extract-chat/
-excerpt: "Extract Chat turns downloaded ChatGPT or OpenAI conversation JSON into readable Markdown or HTML, preserves the useful structure, and makes it practical to archive, publish, or chunk conversations for downstream AI workflows."
+excerpt: "Convert supported AI conversation exports to readable HTML or Markdown locally, keep available files linked, and prepare numbered Markdown chunks for another conversation."
 ---
 
-If you have ever exported a ChatGPT conversation and then opened the JSON only to realize it was technically useful but not exactly human-friendly, `extract-chat` is the tool meant to fix that.
+## From export to readable archive
 
-It takes raw ChatGPT or OpenAI conversation exports and turns them into something you can actually work with. Instead of a pile of structured data that mostly makes sense to a machine, you get readable Markdown, clean HTML, and output that is much easier to archive, review, publish, or reuse in other AI workflows.
+Use [LogGPT for Safari](/projects/LogGPT/) to capture the conversation. Then open the Basic JSON or Plus archive in Extract Chat on Mac. HTML gives you a readable local transcript with links to saved artifacts. Markdown gives you plain text for editing, indexing, or reuse. Conversion does not fetch missing attachments.
 
-What makes it especially useful is that it does not just flatten everything into plain text and call it a day. It preserves the structure that matters. References and citations stay intact. Hidden tool activity can still be surfaced. Longer conversations can be broken into chunks that are easier to feed into embeddings, retrieval workflows, or agent systems.
+Basic JSON is enough to make numbered Markdown continuity chunks. Plus adds the available files you selected at export. To carry an attachment into another chat, review it and attach it separately; a reference to a local file does not upload it.
 
-This makes `extract-chat` a natural companion to [LogGPT](/projects/LogGPT/). [LogGPT](/projects/LogGPT/) gives you the exported conversation JSON, including an easy App Store path for Safari users, and `extract-chat` turns that exported conversation into something worth keeping. Together they form a much more practical workflow for anyone who wants local control over their AI conversation history.
+## Command-line option
 
-If your ChatGPT sessions are more than disposable chat, if they contain research, writing, debugging, analysis, or context you may need again later, `extract-chat` helps turn that history into something readable, portable, and genuinely reusable.
+The [command-line edition](https://github.com/unixwzrd/extract-chat#installation) is available separately for scripting and batch workflows.
 
-For code, usage, and installation details, see the project repository:
-
-[View extract-chat on GitHub](https://github.com/unixwzrd/extract-chat)
+{% if jekyll.environment == 'development' and site.unpublished == true %}
+{% assign extract_preview = site.posts | where: 'permalink_slug', 'extract-chat-1-1-claude-pdf-and-interactive-charts' | first %}
+{% if extract_preview %}
+[Preview the Extract Chat 1.1.0 update: interactive charts, PDFs and conversation handoffs]({{ extract_preview.url | relative_url }}).
+{% endif %}
+{% endif %}
 
 {% assign extract_chat_privacy = site.pages | where: 'url', '/Policies/Privacy_Extract_Chat/' | first %}
 {% assign extract_chat_terms = site.pages | where: 'url', '/Policies/Terms_Extract_Chat/' | first %}
@@ -33,5 +36,6 @@ For code, usage, and installation details, see the project repository:
 [Privacy Policy](/Policies/Privacy_Extract_Chat/) · [Terms of Use](/Policies/Terms_Extract_Chat/) · [MIT License](https://github.com/unixwzrd/extract-chat/blob/main/LICENSE)
 
 {% endif %}
+
 
 

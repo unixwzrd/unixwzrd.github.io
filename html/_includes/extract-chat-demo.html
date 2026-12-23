@@ -1,0 +1,49 @@
+{% comment %}Public demo data only. Leave the screenshot and viewer in place unless the chart initializes.{% endcomment %}
+<div class="ec-demo" data-pagefind-ignore>
+{% if include.chart == 'quadratic' %}
+  <div class="quadratic-preview" hidden>
+    <div class="quadratic-panel">
+      <strong>Quadratic formula</strong>
+      <p class="quadratic-formula">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+          <mrow><mi>x</mi><mo>=</mo><mfrac>
+            <mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow>
+            <mrow><mn>2</mn><mi>a</mi></mrow>
+          </mfrac></mrow>
+        </math>
+      </p>
+      <p class="quadratic-summary" role="status"></p>
+      <div class="quadratic-controls" data-a="1" data-b="-2" data-c="-3" data-a-range="-2 2 0.1" data-b-range="-10 10 0.5" data-c-range="-20 20 1"></div>
+    </div>
+    <svg viewBox="0 0 520 270" role="img" aria-label="Graph of y = ax² + bx + c">
+      <rect x="36" y="18" width="460" height="220" fill="none" stroke="#586477"/>
+      <g fill="currentColor" font-size="13">
+        <g class="quadratic-grid-x" text-anchor="middle">
+          {% for tick in (1..11) %}<g><line y1="18" y2="238" stroke="#627083" stroke-opacity=".4"/><text y="255"></text></g>{% endfor %}
+        </g>
+        <g class="quadratic-grid-y" text-anchor="end">
+          {% for tick in (1..7) %}<g><line x1="36" x2="496" stroke="#627083" stroke-opacity=".4"/><text x="33" y="4"></text></g>{% endfor %}
+        </g>
+        <text x="510" y="255">x</text><text x="12" y="13">y</text>
+      </g>
+      <line class="quadratic-axis" x1="36" x2="496" stroke="#8291aa"/>
+      <line x1="266" x2="266" y1="18" y2="238" stroke="#8291aa"/>
+      <polyline fill="none" stroke="#5ca9ff" stroke-width="2.5"/>
+      <circle r="4" fill="#5ca9ff"/><circle r="4" fill="#5ca9ff"/>
+    </svg>
+  </div>
+{% elsif include.chart == 'revenue' %}
+  <div class="claude-threshold" hidden>
+    <strong>Revenue by item · interactive preview</strong>
+    <div class="ec-filter">
+      <label>Minimum revenue <input aria-label="Minimum revenue in dollars" type="range" min="0" max="100" step="1" value="0"></label>
+      <output>$0</output>
+      <button type="button">Reset</button>
+    </div>
+    <p role="status"></p>
+    <div class="ec-plot"><canvas role="img" aria-label="Revenue in dollars"></canvas></div>
+  </div>
+{% endif %}
+  {% include blog_diagram.html src=include.src alt=include.alt %}
+</div>
+

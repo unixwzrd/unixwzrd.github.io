@@ -3,7 +3,7 @@ repositories:
     owner: unixwzrd
     overrides:
       title: "LogGPT and LogGPT Plus"
-      description: "Preserve your ChatGPT conversations with Safari on Mac, iPhone, and iPad. Export conversation JSON and, with Plus, recover and archive uploaded and generated artifacts in a portable archive."
+      description: "Save ChatGPT conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to save selected available files with the conversation in one .lgpt archive."
       banner_image_url: "/assets/images/projects/LogGPT-banner.png"
       visibility: public
 
@@ -11,7 +11,7 @@ repositories:
     owner: unixwzrd
     overrides:
       title: "Extract Chat"
-      description: "Transform exported AI conversations into searchable, portable HTML and Markdown archives, preserving documents, images, interactive content, and conversation context. Completely offline, with configurable chunking for AI conversation continuity."
+      description: "Convert supported conversation exports locally into HTML or Markdown. Keep links to files included in the export, or prepare numbered Markdown chunks to carry context into a new chat."
       banner_image_url: "/assets/images/projects/extract-chat-banner.png"
       visibility: public
 
@@ -120,5 +120,6 @@ repositories:
       description: "A data-driven look at the scope, impact, and damage of parental alienation to children, families, and society."
       image_url: "/assets/images/projects/PA-devastation-1.png"
       visibility: private
+
 
 

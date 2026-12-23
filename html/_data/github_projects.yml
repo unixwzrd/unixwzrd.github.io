@@ -3,7 +3,7 @@ projects:
     owner: unixwzrd
     title: LogGPT and LogGPT Plus
     description: |-
-      Preserve your ChatGPT conversations with Safari on Mac, iPhone, and iPad. Export conversation JSON and, with Plus, recover and archive uploaded and generated artifacts in a portable archive.
+      Save ChatGPT conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to save selected available files with the conversation in one .lgpt archive.
     image_url: /assets/images/projects/LogGPT.png
     banner_image_url: /assets/images/projects/LogGPT-banner.png
     page_url: /projects/LogGPT/
@@ -13,7 +13,7 @@ projects:
     owner: unixwzrd
     title: Extract Chat
     description: |-
-      Transform exported AI conversations into searchable, portable HTML and Markdown archives, preserving documents, images, interactive content, and conversation context. Completely offline, with configurable chunking for AI conversation continuity.
+      Convert supported conversation exports locally into HTML or Markdown. Keep links to files included in the export, or prepare numbered Markdown chunks to carry context into a new chat.
     image_url: /assets/images/projects/extract-chat.png
     banner_image_url: /assets/images/projects/extract-chat-banner.png
     page_url: /projects/extract-chat/
@@ -152,4 +152,5 @@ projects:
     banner_image_url: /assets/images/projects/PA-devastation-1.png
     page_url: /projects/PA-Awareness-1/
     visibility: private
+
 

@@ -4,7 +4,7 @@ LogGPT:
   track_questions: true
   guide_url: /projects/LogGPT/ios-guide/
   guide_label: User guide for iPhone and iPad
-  guide_description: Illustrated instructions for Safari setup, Basic and Plus exports, and saving to Files.
+  guide_description: Illustrated Safari setup, Basic and Plus exports, saving to Files, and what to do when you need a PDF.
   prominent_guide: true
 UnicodeFix: {}
 Secrets-Kit:
@@ -14,7 +14,9 @@ LLM-Ops-Kit: {}
 extract-chat:
   guide_url: /projects/extract-chat/macos/
   guide_label: Extract Chat for macOS walkthrough
+  guide_description: Convert LogGPT exports, customize HTML styling, and print a static PDF copy from Safari.
 WebReader: {}
 localops-ui-kit: {}
 code-analytics: {}
+
 
