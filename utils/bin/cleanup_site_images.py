@@ -19,15 +19,13 @@ HTML = ROOT / "html"
 
 def html_relative(path: Path) -> str:
     return path.resolve().relative_to(HTML.resolve()).as_posix()
+
+
 CACHE = ROOT / "utils/output/image-metadata-cleanup.json"
+STAGING_DIR = ROOT / "utils/output/.image-cleanup-staging"
 CACHE_VERSION = 1
 FORMATS = {".png", ".jpg", ".jpeg", ".webp"}
-CLEANUP_CMD = (
-    "cleanup-text",
-    "--strip-metadata",
-    "--strip-provenance",
-    "-q",
-)
+CLEANUP_FLAGS = ("--strip-metadata", "--strip-provenance", "--force")
 
 
 def file_stamp(info: os.stat_result) -> list[int]:
@@ -153,19 +151,24 @@ def cleanup_one(path: Path, root: Path, *, restage: bool) -> tuple[str, str | No
     mode = info.st_mode
     temporary: Path | None = None
     try:
-        with tempfile.NamedTemporaryFile(
-            suffix=path.suffix, dir=path.parent, delete=False
-        ) as handle:
-            temporary = Path(handle.name)
+        STAGING_DIR.mkdir(parents=True, exist_ok=True)
+        descriptor, temporary_name = tempfile.mkstemp(
+            suffix=path.suffix, dir=STAGING_DIR
+        )
+        os.close(descriptor)
+        temporary = Path(temporary_name)
+        temporary.unlink()
         result = subprocess.run(
-            [*CLEANUP_CMD, "-o", str(temporary), str(path)],
+            ["cleanup-text", *CLEANUP_FLAGS, "-o", str(temporary), str(path)],
             capture_output=True,
             text=True,
             check=False,
         )
         if result.returncode != 0:
-            detail = (result.stderr or result.stdout or "cleanup-text failed").strip()
-            return "error", detail.splitlines()[0] if detail else "cleanup-text failed"
+            detail = (result.stderr or result.stdout).strip()
+            if not detail:
+                detail = f"cleanup-text exited {result.returncode}"
+            return "error", detail.replace("[x] ", "", 1).splitlines()[0]
         if not temporary.is_file() or temporary.stat().st_size == 0:
             return "error", "cleanup-text produced no output"
         if path.read_bytes() == temporary.read_bytes():
@@ -334,4 +337,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
