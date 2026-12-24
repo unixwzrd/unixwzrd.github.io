@@ -11,10 +11,7 @@ source "${BASE_DIR}/.env/project.env"
 
 pid_file="${BASE_DIR}/utils/etc/jekyll.pid"
 
-refresh_og_data() {
-    local force_image_refresh="${1:-false}"
-    echo "Refreshing OpenGraph data..." >&2
-    # Prefer the active Python environment, then explicit site envs, then python3.
+website_python_cmd() {
     local python_cmd="python"
     if ! command -v "${python_cmd}" >/dev/null 2>&1; then
         python_cmd="python3"
@@ -24,6 +21,27 @@ refresh_og_data() {
     elif [ -f "${HOME}/anaconda3/envs/python-website-dev/bin/python3" ]; then
         python_cmd="${HOME}/anaconda3/envs/python-website-dev/bin/python3"
     fi
+    echo "${python_cmd}"
+}
+
+strip_site_image_metadata() {
+    local scope="${1:-incremental}"
+    echo "Stripping image metadata (${scope})..." >&2
+    local -a args=(--restage)
+    if [ "${scope}" = "git-changed" ]; then
+        args+=(--git-changed)
+    fi
+    if ! "${BASE_DIR}/utils/bin/cleanup-site-images" "${args[@]}"; then
+        echo "Warning: image metadata cleanup reported errors (continuing)." >&2
+    fi
+}
+
+refresh_og_data() {
+    local force_image_refresh="${1:-false}"
+    echo "Refreshing OpenGraph data..." >&2
+    # Prefer the active Python environment, then explicit site envs, then python3.
+    local python_cmd
+    python_cmd="$(website_python_cmd)"
     local refresh_args=()
     if [ "${force_image_refresh}" = "true" ]; then
         refresh_args+=(--refresh-images)
@@ -33,15 +51,8 @@ refresh_og_data() {
 
 run_pagefind_index() {
     echo "Building Pagefind search index..." >&2
-    local python_cmd="python"
-    if ! command -v "${python_cmd}" >/dev/null 2>&1; then
-        python_cmd="python3"
-    fi
-    if [ -f "${HOME}/miniconda3/envs/python-website-dev/bin/python3" ]; then
-        python_cmd="${HOME}/miniconda3/envs/python-website-dev/bin/python3"
-    elif [ -f "${HOME}/anaconda3/envs/python-website-dev/bin/python3" ]; then
-        python_cmd="${HOME}/anaconda3/envs/python-website-dev/bin/python3"
-    fi
+    local python_cmd
+    python_cmd="$(website_python_cmd)"
     "${python_cmd}" -m pagefind \
         --site "${BASE_DIR}/_site" \
         --output-subdir "pagefind" \
@@ -122,6 +133,7 @@ start_service() {
     if check_port_in_use; then
         kill_process_on_port
     fi
+    strip_site_image_metadata incremental
     site_build "$skip_refresh" "$run_link_check"
 
     local bind_host="${JEKYLL_BIND_HOST:-0.0.0.0}"
@@ -158,6 +170,7 @@ start_service() {
 
 stop_service() {
     echo "Stopping Jekyll-site" >&2
+    strip_site_image_metadata git-changed
     if check_running; then
         pid=$(cat "$pid_file")
         kill "$pid"

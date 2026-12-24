@@ -11,7 +11,7 @@ The general file watcher (`utils/bin/file_watcher.py`) monitors the `html/` dire
 **No restart required!** The file watcher automatically detects when you add, modify, or remove scripts in this directory and reloads them immediately. You'll see messages like:
 - `🆕 New watcher script detected: my_new_watcher.py`
 - `🔄 Watcher script modified: existing_watcher.py`
-- `🗑️ Watcher script removed: old_watcher.py`
+- `🗑 Watcher script removed: old_watcher.py`
 
 ## Adding a New Watcher
 
@@ -40,14 +40,14 @@ import sys
 def main():
     file_path = sys.argv[1]
     event_type = sys.argv[2]
-    
+
     # Only process specific file types
     if not file_path.endswith('.md'):
         return
-    
+
     # Your watcher logic here
     print(f"Processing {file_path} (event: {event_type})")
-    
+
     # Example: run some command
     # subprocess.run(['some', 'command', file_path])
 
@@ -58,6 +58,7 @@ if __name__ == "__main__":
 ## Available Watchers
 
 - **image_path_fixer.py**: Automatically fixes image paths in Markdown files when they are modified
+- **image_metadata_cleanup.py**: Strips metadata from PNG/JPEG/WebP files when they are created or modified
 
 ## Running the File Watcher
 
@@ -82,4 +83,5 @@ python utils/bin/file_watcher.py --target-dir some/other/dir
 
 ## Disabling a Watcher
 
-To temporarily disable a watcher, rename it to start with an underscore (e.g., `_disabled_watcher.py`). 
+To temporarily disable a watcher, rename it to start with an underscore (e.g., `_disabled_watcher.py`).
+

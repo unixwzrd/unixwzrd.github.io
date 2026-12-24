@@ -10,6 +10,7 @@ This changelog records changes to site behavior, operational tooling, scripts, b
 - Update the CHANGELOG and active operator guides to match current Pages artifact deployment, environment selection, support flow, tools, tests, and cleanup safeguards.
 - Make each automatic release-notice heading a direct link to its announcement. Preserve the original notices and product-overview links, with source and rendered regression coverage.
 - Add artifact safety and tooling-catalog coverage, including macOS case aliases, held-directory-descriptor deletion, changed-file refusal, active/pinned evidence, clean-checkout imports, canonical entry points, and rejection of retired paths or tooling symlinks. Declare the existing environment check's `packaging` dependency explicitly.
+- Add local-only `cleanup-site-images` (UnicodeFix `cleanup-text` with metadata and provenance stripping) for PNG/JPEG/WebP under `html/`, with an incremental stamp cache, git-changed mode, file-watcher hook, and `jekyll-site` start/stop integration. Not part of hosted GitHub checks.
 
 ## 2026-11-27: Local validation environment and permission preservation
 
@@ -711,6 +712,7 @@ This changelog records changes to site behavior, operational tooling, scripts, b
 - Set up pre-commit hooks
 - Update permalinks to meet new requirements
 - Add required front matter to all pages
+
 
 
 

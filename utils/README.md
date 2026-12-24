@@ -64,6 +64,8 @@ Commit the consolidation as one coherent change: canonical implementation files,
 | [`bin/article_audio.py`](bin/article_audio.py) | Python implementation behind the `article-audio` command. |
 | [`bin/article_tts.py`](bin/article_tts.py) | Python implementation behind the `article-tts` command. |
 | [`bin/audit_image_privacy.py`](bin/audit_image_privacy.py) | Local-only audit of selected privacy fields in site images. See [Image privacy audit](#image-privacy-audit). |
+| [`bin/cleanup-site-images`](bin/cleanup-site-images) | Strips PNG/JPEG/WebP metadata under `html/` via UnicodeFix `cleanup-text`. See [Image metadata cleanup](#image-metadata-cleanup). |
+| [`bin/cleanup_site_images.py`](bin/cleanup_site_images.py) | Python implementation: incremental cache, git-changed mode, and explicit paths. |
 | [`bin/backfill_short_url_front_matter.rb`](bin/backfill_short_url_front_matter.rb) | Checks or backfills short-link metadata in opted-in posts/pages; use `--check` for read-only verification. |
 | [`bin/check_nested_slashless_links.py`](bin/check_nested_slashless_links.py) | Finds nested links that omit expected trailing slashes. |
 | [`bin/compose_secrets_kit_hero.py`](bin/compose_secrets_kit_hero.py) | Python/Pillow hero compositor: `python utils/bin/compose_secrets_kit_hero.py INPUT_HERO OUTPUT_PNG`. Reads the original Secrets Kit banner and writes a separate PNG with proportional lower-right branding; preserves the input and makes no API calls. Uses the normal website Python environment, with no compiled-language build requirement; see the [hero branding standard](../docs/publication/secrets-kit-hero-standard.md) for crop and placement geometry. |
@@ -99,6 +101,7 @@ Commit the consolidation as one coherent change: canonical implementation files,
 | [`bin/watch_image_paths.py`](bin/watch_image_paths.py) | Runs the image-path watcher workflow for local authoring. |
 | [`bin/watchers/README.md`](bin/watchers/README.md) | Documents watcher plugin contract and setup. |
 | [`bin/watchers/image_path_fixer.py`](bin/watchers/image_path_fixer.py) | Watcher plugin that repairs image paths for changed files. |
+| [`bin/watchers/image_metadata_cleanup.py`](bin/watchers/image_metadata_cleanup.py) | Watcher plugin that strips metadata from created or modified site images. |
 | [`bin/watchers/test_watcher.py`](bin/watchers/test_watcher.py) | Example/fixture watcher for validating event dispatch; not the canonical automated test suite. |
 
 ## Social publishing (`bin/`)
@@ -130,6 +133,7 @@ These suites are invoked through `utils/bin/check-site test`; do not use the man
 | [`tests/python/test_article_tts.py`](tests/python/test_article_tts.py) | Article extraction, chunking, and TTS helper behavior. |
 | [`tests/python/test_artifacts.py`](tests/python/test_artifacts.py) | Artifact reporting, manifest validation, and cleanup safety guards. |
 | [`tests/python/test_audit_image_privacy.py`](tests/python/test_audit_image_privacy.py) | Fixture tests for privacy field reporting and incremental image audit behavior. |
+| [`tests/python/test_cleanup_site_images.py`](tests/python/test_cleanup_site_images.py) | Cache reuse, git-changed selection, and in-place cleanup behavior. |
 | [`tests/python/test_browser_run.py`](tests/python/test_browser_run.py) | Browser URL policy, owned-session lifecycle, and retained evidence behavior. |
 | [`tests/python/test_compose_secrets_kit_hero.py`](tests/python/test_compose_secrets_kit_hero.py) | Original-artwork crop, proportional branding placement, unchanged scene pixels, and input-preservation guards. |
 | [`tests/python/test_fetch_og.py`](tests/python/test_fetch_og.py) | OpenGraph/project metadata fetch behavior. |
@@ -164,6 +168,12 @@ These are intentionally not auto-discovered by `check-site test`; some contact n
 | --- | --- |
 | [`bin/backup/fix_critical_links.py`](bin/backup/fix_critical_links.py) | Historical one-off link repair retained for audit/reference; not a routine maintenance command. |
 
+## Image metadata cleanup
+
+`utils/bin/cleanup-site-images` runs UnicodeFix `cleanup-text` with `--strip-metadata` and `--strip-provenance` on PNG, JPEG, and WebP files under `html/`. It is local-only: `jekyll-site start` runs an incremental pass (stat cache in ignored `utils/output/image-metadata-cleanup.json`; only new or changed files invoke `cleanup-text`), and `jekyll-site stop` runs `--git-changed` so images touched in the current session are cleaned without a full rescan. The file watcher plugin [`bin/watchers/image_metadata_cleanup.py`](bin/watchers/image_metadata_cleanup.py) cleans a single image as soon as you save or drop it.
+
+Use `cleanup-site-images --git-changed --restage` before a commit, `cleanup-site-images PATH` for one file, or `--full` to ignore the stamp cache. Cleaned images replace the originals; no `NAME-original` backups are written. SVG and other formats are skipped. If `cleanup-text` is missing, activate the website Python environment (`utils/lib/site-environment.sh`). Errors are reported but do not block `jekyll-site` start or stop.
+
 ## Image privacy audit
 
 Run `python utils/bin/audit_image_privacy.py` from the website Python environment whenever you want a report, such as before a local restart. It walks the `html/` source tree for PNG, JPEG, and WebP files. The first run builds an inventory; later runs stat the paths and reopen only new or changed files. Known identical contents reuse the cached findings. The inventory lives in ignored `utils/output/image-privacy.json`, not in the published site.
@@ -181,6 +191,7 @@ The only automatically reportable browser-output locations are `output/playwrigh
 - [Deployment](../docs/guides/deployment.md)
 - [Environment setup](../docs/guides/environment-setup.md)
 - [Maintenance](../docs/guides/maintenance.md)
+
 
 
 

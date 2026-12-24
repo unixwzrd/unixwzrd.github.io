@@ -47,7 +47,7 @@ class ToolingLayoutTests(unittest.TestCase):
                 self.assertNotIn(old, text, f"Retired tool path in {path.relative_to(ROOT)}")
 
     def test_hooks_and_command_entry_points_are_portable_and_executable(self):
-        for name in ("check-site", "check_site.sh", "pre-commit", "cleanup-artifacts"):
+        for name in ("check-site", "check_site.sh", "pre-commit", "cleanup-artifacts", "cleanup-site-images"):
             path = ROOT / "utils/bin" / name
             self.assertFalse(path.is_symlink())
             self.assertTrue(path.stat().st_mode & 0o111)
@@ -92,4 +92,5 @@ class ToolingLayoutTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
