@@ -55,7 +55,9 @@ For the coffee shop, I'd use **LogGPT Plus**, the optional one-time upgrade. I w
 
 **On the Mac**, I open that file in Extract Chat, select **Markdown** and check **Create continuity chunks for a new conversation**. For this example I choose **Conversation only**. Extract Chat splits a long discussion into numbered Markdown files. I can adjust their size and overlap, and keep the split between turns so a question or answer stays together where it fits.
 
-**In the new chat**, I follow `context-move-instructions.md`, send the numbered parts in order and wait for each batch to be acknowledged. I attach the CSV separately if I want the model to check my arithmetic. There's a fairly important distinction between telling Claude the name of a file on my Mac and actually giving it the file.
+Extract Chat also writes `context-move-instructions.md` in the chunks folder. It lists the files in order and tells the new chat how to handle overlapping turns and when to ask for the next batch.{% if extract_post %} [Here's what it generated for the coffee shop example]({{ extract_post.url | relative_url }}#what-goes-into-the-new-chat).{% endif %}
+
+**In the new chat**, I send those instructions with the first batch and wait for the acknowledgement before sending the next one. I attach the CSV separately if I want the model to check my arithmetic. There's a fairly important distinction between telling Claude the name of a file on my Mac and actually giving it the file.
 
 I read through what I'm about to send first. Extract Chat does the conversion locally. I decide which parts of the conversation and which files go to another service. The two accounts aren't connected, and one model doesn't get access to the other's memory.
 
@@ -79,4 +81,5 @@ If somebody wants a copy to read or print, **Extract Chat can go straight from t
 - **{% if extract_post.app_store_url %}[Extract Chat on the Mac App Store]({{ extract_post.app_store_url }}){% else %}Extract Chat for Mac{% endif %}** - {% unless extract_post.app_store_url %}Mac App Store link coming soon. {% endunless %}[See the charts, PDF export and step-by-step walkthrough]({{ extract_post.url | default: '/projects/extract-chat/' | relative_url }}).
 
 That, incidentally, is as close as I intend to get to running a coffee shop. I'd have to get up too early.
+
 

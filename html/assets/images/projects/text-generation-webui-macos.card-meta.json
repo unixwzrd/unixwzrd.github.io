@@ -7,18 +7,18 @@
   "name": "text-generation-webui-macos",
   "open_issues_count": 0,
   "owner": "unixwzrd",
-  "stargazers_count": 25,
+  "stargazers_count": 24,
   "title": "Text Generation WebUI macOS",
   "top_languages": [
     {
       "color": "#3572A5",
       "name": "Python",
-      "share": "93%"
+      "share": "92%"
     },
     {
       "color": "#563d7c",
       "name": "CSS",
-      "share": "3%"
+      "share": "4%"
     },
     {
       "color": "#f7df1e",
@@ -26,5 +26,6 @@
       "share": "3%"
     }
   ],
-  "updated_at": "2026-10-20T11:30:00Z"
+  "updated_at": "2026-12-17T01:04:36Z"
 }
+

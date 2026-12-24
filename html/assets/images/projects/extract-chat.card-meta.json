@@ -1,7 +1,7 @@
 {
   "card_style_version": 8,
   "contributors_count": 1,
-  "description": "Transform exported AI conversations into searchable, portable HTML and Markdown archives, preserving documents, images, interactive content, and conversation context. Completely offline, with configurable chunking for AI conversation continuity.",
+  "description": "Convert supported conversation exports locally into HTML or Markdown. Keep links to files included in the export, or prepare numbered Markdown chunks to carry context into a new chat.",
   "forks_count": 0,
   "language": "Python",
   "name": "extract-chat",

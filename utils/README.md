@@ -63,6 +63,7 @@ Commit the consolidation as one coherent change: canonical implementation files,
 | [`bin/article-tts`](bin/article-tts) | Extracts rendered article prose for dry-run, local playback, browser relay, or retained audio workflows; TTS actions contact the configured local bridge. |
 | [`bin/article_audio.py`](bin/article_audio.py) | Python implementation behind the `article-audio` command. |
 | [`bin/article_tts.py`](bin/article_tts.py) | Python implementation behind the `article-tts` command. |
+| [`bin/audit_image_privacy.py`](bin/audit_image_privacy.py) | Local-only audit of selected privacy fields in site images. See [Image privacy audit](#image-privacy-audit). |
 | [`bin/backfill_short_url_front_matter.rb`](bin/backfill_short_url_front_matter.rb) | Checks or backfills short-link metadata in opted-in posts/pages; use `--check` for read-only verification. |
 | [`bin/check_nested_slashless_links.py`](bin/check_nested_slashless_links.py) | Finds nested links that omit expected trailing slashes. |
 | [`bin/compose_secrets_kit_hero.py`](bin/compose_secrets_kit_hero.py) | Python/Pillow hero compositor: `python utils/bin/compose_secrets_kit_hero.py INPUT_HERO OUTPUT_PNG`. Reads the original Secrets Kit banner and writes a separate PNG with proportional lower-right branding; preserves the input and makes no API calls. Uses the normal website Python environment, with no compiled-language build requirement; see the [hero branding standard](../docs/publication/secrets-kit-hero-standard.md) for crop and placement geometry. |
@@ -128,6 +129,7 @@ These suites are invoked through `utils/bin/check-site test`; do not use the man
 | [`tests/python/test_article_audio.py`](tests/python/test_article_audio.py) | MP3 generation/check logic and manifests. |
 | [`tests/python/test_article_tts.py`](tests/python/test_article_tts.py) | Article extraction, chunking, and TTS helper behavior. |
 | [`tests/python/test_artifacts.py`](tests/python/test_artifacts.py) | Artifact reporting, manifest validation, and cleanup safety guards. |
+| [`tests/python/test_audit_image_privacy.py`](tests/python/test_audit_image_privacy.py) | Fixture tests for privacy field reporting and incremental image audit behavior. |
 | [`tests/python/test_browser_run.py`](tests/python/test_browser_run.py) | Browser URL policy, owned-session lifecycle, and retained evidence behavior. |
 | [`tests/python/test_compose_secrets_kit_hero.py`](tests/python/test_compose_secrets_kit_hero.py) | Original-artwork crop, proportional branding placement, unchanged scene pixels, and input-preservation guards. |
 | [`tests/python/test_fetch_og.py`](tests/python/test_fetch_og.py) | OpenGraph/project metadata fetch behavior. |
@@ -162,6 +164,12 @@ These are intentionally not auto-discovered by `check-site test`; some contact n
 | --- | --- |
 | [`bin/backup/fix_critical_links.py`](bin/backup/fix_critical_links.py) | Historical one-off link repair retained for audit/reference; not a routine maintenance command. |
 
+## Image privacy audit
+
+Run `python utils/bin/audit_image_privacy.py` from the website Python environment whenever you want a report, such as before a local restart. It walks the `html/` source tree for PNG, JPEG, and WebP files. The first run builds an inventory; later runs stat the paths and reopen only new or changed files. Known identical contents reuse the cached findings. The inventory lives in ignored `utils/output/image-privacy.json`, not in the published site.
+
+Use `--all` to list every checked image, or `--full` to discard previous scan results. The report only names selected privacy fields: EXIF GPS, camera owner, artist, body and lens serials, XP author, and PNG artist/author/creator fields. It never prints their values. "None of the checked fields" does not mean the image is metadata-free. SVGs, other image formats, and other metadata including signed provenance are outside the audit. Unreadable files and image symlinks are listed separately rather than treated as clear. The audit does not change images, start or stop Jekyll, or run as part of the hosted workflow.
+
 ## Artifact retention
 
 The only automatically reportable browser-output locations are `output/playwright/` and `.playwright-cli/`. The local report check and CI report do not delete. To review aged candidates, run `utils/bin/check-site artifacts`; to prepare an exclusive manifest, supply `--manifest PATH`, inspect the manifest, then explicitly run `--apply PATH` only if deletion is intended. Mark active work with `.active`; pin useful or failed evidence with `.keep`. This does not cover published graphics, narration, `utils/etc/`, logs, or arbitrary `output/` content. No broad CI cleanup is configured.
@@ -173,6 +181,7 @@ The only automatically reportable browser-output locations are `output/playwrigh
 - [Deployment](../docs/guides/deployment.md)
 - [Environment setup](../docs/guides/environment-setup.md)
 - [Maintenance](../docs/guides/maintenance.md)
+
 
 
 

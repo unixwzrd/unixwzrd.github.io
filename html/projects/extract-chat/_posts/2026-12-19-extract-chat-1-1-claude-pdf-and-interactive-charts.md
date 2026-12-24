@@ -110,7 +110,26 @@ Back to the coffee shop. Suppose we've agreed that Sunday hours aren't changing.
 3. **Review what you're about to send.** Read `context-move-instructions.md` and check the numbered Markdown parts for anything private. Start a new chat in the other service. Give it the instructions and the first batch, then follow the upload plan in order. Wait for each acknowledgement before sending the next batch.
 4. **Supply the actual data.** A reference to a file on your Mac doesn't upload it. Attach the CSV or spreadsheet separately if you want the new model to check the figures.
 
-Here's the first thing I'd ask:
+### What goes into the new chat?
+
+When Extract Chat creates the numbered Markdown files, it also writes **`context-move-instructions.md`** in the same chunks folder. I don't have to write a prompt explaining how to put the conversation back together.
+
+The coffee shop conversation ordinarily fits in one file. To show you what happens with a longer chat, I turned the size limit down to 5,600 bytes and set **Files per upload batch** to three. That gave me five parts. Here are two excerpts from the instructions Extract Chat generated:
+
+> **Upload plan**
+>
+> - Batch 1 of 2: `coffee-part-001-of-005.md` through `coffee-part-003-of-005.md` (3 files)
+> - Batch 2 of 2: `coffee-part-004-of-005.md` through `coffee-part-005-of-005.md` (2 files)
+
+> **Required acknowledgements**
+>
+> After every non-final batch, reply only: **"Received. Ready for next batch."**
+>
+> After batch 2 of 2, reply only: **"All 5 chunks received. Context reconstructed and ready to continue."**
+
+I give the new chat the instructions along with parts 1, 2 and 3. When it asks for the next batch, I send 4 and 5. The instructions also tell it to flag a missing file by name and to treat any overlap as something it's already read.
+
+The acknowledgement tells me when to ask my first question. Whether it picked up where we left off is something I can check:
 
 > Before you recommend anything, how many cups did we sell before nine on Tuesday? Which day's hours did we agree to leave alone? What do we still need to decide?
 
@@ -123,4 +142,5 @@ That's why I wanted all three formats. I can give my manager the PDF, go back an
 Extract Chat is still [open source on GitHub](https://github.com/unixwzrd/extract-chat). If you work from a terminal, the Python command-line tool runs on Linux as well as macOS. Direct PDF export is a feature of the Mac app.
 
 [Extract Chat for Mac](/projects/extract-chat/) · [Earlier Mac walkthrough (1.0)](/projects/extract-chat/macos/) · [LogGPT and LogGPT Plus](/projects/LogGPT/)
+
 

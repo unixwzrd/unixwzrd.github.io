@@ -1,0 +1,68 @@
+.ec-demo {
+  margin: 1.5rem auto;
+  --ink: #dee7ff;
+}
+
+.ec-demo .quadratic-preview, .ec-demo .claude-threshold {
+  color-scheme: dark;
+  color: var(--ink);
+  background: #121a27;
+  border-radius: 12px;
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+
+.ec-demo .quadratic-preview:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(15rem, 2fr) minmax(0, 3fr);
+  align-items: center;
+  background: #17202b;
+}
+
+.ec-demo .quadratic-panel, .ec-demo .claude-threshold { padding: 1rem; }
+.ec-demo .quadratic-panel { border-right: 1px solid #354258; }
+.ec-demo .quadratic-formula { font-size: 1.3em; text-align: center; margin: .7em 0; }
+.ec-demo .quadratic-summary { min-height: 3em; text-align: center; }
+.ec-demo svg { width: 100%; height: auto; }
+.ec-demo .quadratic-controls { display: grid; gap: .35rem; }
+.ec-demo .quadratic-controls label {
+  display: grid;
+  grid-template-columns: 1em 3em minmax(0, 1fr);
+  align-items: center;
+  column-gap: .45rem;
+}
+.ec-demo output { text-align: right; font-variant-numeric: tabular-nums; }
+.ec-demo input { width: 100%; min-width: 0; height: 2rem; margin: 0; accent-color: #5ca9ff; cursor: pointer; }
+.ec-demo button {
+  justify-self: end;
+  cursor: pointer;
+  background: #263b55;
+  border: 1px solid #4a6282;
+  color: white;
+  border-radius: 6px;
+  padding: .35em 1em;
+  font: inherit;
+}
+.ec-demo .ec-filter, .ec-demo .ec-filter label { display: flex; align-items: center; gap: .7rem; }
+.ec-demo .ec-filter { margin: .75rem 0; }
+.ec-demo .ec-filter label { flex: 1; flex-wrap: wrap; }
+.ec-demo .ec-filter input { flex: 1; min-width: 8rem; }
+.ec-demo .ec-filter output { min-width: 2.6em; }
+.ec-demo .ec-plot { position: relative; height: 300px; }
+
+@media (max-width: 680px) {
+  .ec-demo .quadratic-preview:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .ec-demo .quadratic-panel { border-right: 0; border-bottom: 1px solid #354258; }
+  .ec-demo .ec-filter { display: grid; grid-template-columns: 1fr auto; }
+  .ec-demo .ec-filter label { grid-column: 1 / -1; }
+  .ec-demo .ec-filter output { text-align: left; }
+}
+
+@media screen {
+  .ec-demo.is-live .blog-diagram__link { display: none; }
+  .ec-demo.is-live .blog-diagram { margin: .5rem 0; font-size: .95rem; }
+}
+@media print {
+  .ec-demo.is-live .quadratic-preview:not([hidden]), .ec-demo.is-live .claude-threshold,
+  .ec-demo figcaption { display: none; }
+}
+
