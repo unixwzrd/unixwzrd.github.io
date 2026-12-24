@@ -10,8 +10,7 @@ release_status: preview
 permalink_slug: carry-an-ai-conversation-into-a-new-chat
 short_link_basis: "/projects/LogGPT/_posts/2026-12-17-carry-an-ai-conversation-into-a-new-chat.md"
 short_url: "https://unixwzrd.ai/s/6675a6e173/"
-published: false
-preview_list: true
+published: true
 tags: [loggpt, loggpt-plus, safari-extension, chatgpt, data-portability]
 image: /assets/images/projects/LogGPT-banner.png
 excerpt: "Save a Claude or ChatGPT conversation in Safari on Mac, iPhone or iPad. Take the JSON alone, or use LogGPT Plus to pack the files you sent and the ones you got back."
@@ -82,4 +81,6 @@ I've put the [step-by-step handoff and the interactive coffee shop charts in the
 LogGPT is still open source. You'll find the [source code on GitHub](https://github.com/unixwzrd/LogGPT).
 
 [LogGPT for Safari](/projects/LogGPT/) · [iPhone and iPad guide](/projects/LogGPT/ios-guide/) · [LogGPT on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693)
+
+
 

@@ -13,8 +13,7 @@ tags: [macos, data-portability, markdown, chatgpt, loggpt-plus]
 image: /assets/images/projects/extract-chat/extract-chat-1-1-banner.png
 app_store_url: # Add the public Mac App Store URL when the listing goes live.
 excerpt: "Reopen a chart and move the slider. Save a searchable PDF straight from the Mac app. Carry the work from Claude to ChatGPT, or back again, without starting over."
-published: false
-preview_list: true
+published: true
 ---
 
 {% if page.app_store_url %}
@@ -142,5 +141,7 @@ That's why I wanted all three formats. I can give my manager the PDF, go back an
 Extract Chat is still [open source on GitHub](https://github.com/unixwzrd/extract-chat). If you work from a terminal, the Python command-line tool runs on Linux as well as macOS. Direct PDF export is a feature of the Mac app.
 
 [Extract Chat for Mac](/projects/extract-chat/) · [Earlier Mac walkthrough (1.0)](/projects/extract-chat/macos/) · [LogGPT and LogGPT Plus](/projects/LogGPT/)
+
+
 
 

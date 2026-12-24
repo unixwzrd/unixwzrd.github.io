@@ -6,8 +6,7 @@ categories: [technology]
 tags: [data-portability, loggpt, loggpt-plus, chatgpt, safari-extension]
 short_link_basis: "/_posts/technology/2026-12-23-taking-an-ai-conversation-with-you.md"
 short_url: "https://unixwzrd.ai/s/36755ff431/"
-published: false
-preview_list: true
+published: true
 excerpt: "Sometimes I want a second opinion. Sometimes I just want a fresh chat. Either way, I'd rather take the conversation and the files with me than explain the whole thing again."
 image:
   path: /assets/images/blog/loggpt-extract-chat-handoff.png
@@ -81,5 +80,7 @@ If somebody wants a copy to read or print, **Extract Chat can go straight from t
 - **{% if extract_post.app_store_url %}[Extract Chat on the Mac App Store]({{ extract_post.app_store_url }}){% else %}Extract Chat for Mac{% endif %}** - {% unless extract_post.app_store_url %}Mac App Store link coming soon. {% endunless %}[See the charts, PDF export and step-by-step walkthrough]({{ extract_post.url | default: '/projects/extract-chat/' | relative_url }}).
 
 That, incidentally, is as close as I intend to get to running a coffee shop. I'd have to get up too early.
+
+
 
 

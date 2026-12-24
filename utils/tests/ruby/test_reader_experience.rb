@@ -765,7 +765,7 @@ if ENV["READER_SITE"]
       assert_equal destination, page.at_css('link[rel="canonical"]')["href"]
       redirect = document("s/43ec12ca50")
       assert_equal destination, redirect.at_css('link[rel="canonical"]')["href"]
-      assert_equal "/#{path}/", document("projects/extract-chat").at_css(".post-link")["href"]
+      assert document("projects/extract-chat").at_css(".post-link[href='/#{path}/']")
       refute File.exist?(File.join(ROOT, "projects/extract-chat/_drafts/2026-11-20-extract-chat-1-0-0-social-posts.txt"))
     end
 
@@ -886,7 +886,7 @@ if ENV["READER_SITE"]
       assert_empty content.css("script, iframe, button")
     end
 
-    def test_conversation_products_share_current_routes_without_exposing_launch_preview
+    def test_conversation_products_link_to_public_launch_articles
       store = "https://apps.apple.com/us/app/loggpt/id6743342693"
       loggpt = document("projects/LogGPT")
       assert loggpt.at_css(".page-header a[href='#{store}']")
@@ -904,10 +904,16 @@ if ENV["READER_SITE"]
       assert guide.at_css("a[href='/projects/extract-chat/macos/#can-i-save-a-pdf']")
       assert_nil guide.at_css("#export-from-claude")
       assert_nil mac.at_css("#review-the-new-reading-view")
-      slug = "carry-an-ai-conversation-into-a-new-chat"
-      refute File.exist?(File.join(ROOT, "projects/LogGPT/2026/12/17", slug, "index.html"))
-      %w[projects/LogGPT projects/extract-chat blog].each do |path|
-        assert_empty document(path).css("a[href*='#{slug}']")
+      log_post = "projects/LogGPT/2026/12/17/carry-an-ai-conversation-into-a-new-chat"
+      extract_post = "projects/extract-chat/2026/12/19/extract-chat-1-1-claude-pdf-and-interactive-charts"
+      overview = "technology/2026/12/23/taking-an-ai-conversation-with-you"
+      assert loggpt.at_css("a[href='/#{log_post}/']")
+      assert document("projects/extract-chat").at_css("a[href='/#{extract_post}/']")
+      assert document("blog/technology").at_css("a[href='/#{overview}/']")
+      article = document(overview).at_css(".post-content")
+      [log_post, extract_post].each do |path|
+        assert document(path).at_css(".post-content"), path
+        assert article.at_css("a[href='/#{path}/']"), path
       end
     end
 
@@ -1165,6 +1171,8 @@ if ENV["READER_SITE"]
     end
   end
 end
+
+
 
 
 
