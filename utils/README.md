@@ -172,7 +172,7 @@ These are intentionally not auto-discovered by `check-site test`; some contact n
 
 `utils/bin/cleanup-site-images` runs UnicodeFix `cleanup-text` with `--strip-metadata` and `--strip-provenance` on PNG, JPEG, and WebP files under `html/`. It is local-only: `jekyll-site start` runs an incremental pass (stat cache in ignored `utils/output/image-metadata-cleanup.json`; only new or changed files invoke `cleanup-text`), and `jekyll-site stop` runs `--git-changed` so images touched in the current session are cleaned without a full rescan. The file watcher plugin [`bin/watchers/image_metadata_cleanup.py`](bin/watchers/image_metadata_cleanup.py) cleans a single image as soon as you save or drop it.
 
-Use `cleanup-site-images --git-changed --restage` before a commit, `cleanup-site-images PATH` for one file, or `--full` to ignore the stamp cache. Cleaned images replace the originals; no `NAME-original` backups are written. SVG and other formats are skipped. If `cleanup-text` is missing, activate the website Python environment (`utils/lib/site-environment.sh`). Errors are reported but do not block `jekyll-site` start or stop.
+Use `cleanup-site-images --git-changed --restage` before a commit, `cleanup-site-images PATH` for one file, or `--full` to ignore the stamp cache. Cleaned images replace the originals; no `NAME-original` backups are written. Staging files are written only under ignored `utils/output/.image-cleanup-staging/`, never beside site images in `html/`, so Jekyll does not see transient `tmp*.png` paths during a build. SVG and other formats are skipped. If `cleanup-text` is missing, activate the website Python environment (`utils/lib/site-environment.sh`). Errors are reported but do not block `jekyll-site` start or stop.
 
 ## Image privacy audit
 
@@ -191,6 +191,8 @@ The only automatically reportable browser-output locations are `output/playwrigh
 - [Deployment](../docs/guides/deployment.md)
 - [Environment setup](../docs/guides/environment-setup.md)
 - [Maintenance](../docs/guides/maintenance.md)
+
+
 
 
 
