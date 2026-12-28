@@ -25,7 +25,7 @@ That's why I wrote LogGPT in the first place. I wanted a copy of my conversation
 {% assign log_post = site.posts | where: "permalink_slug", "carry-an-ai-conversation-into-a-new-chat" | first %}
 {% assign extract_post = site.posts | where: "permalink_slug", "extract-chat-1-1-claude-pdf-and-interactive-charts" | first %}
 
-I've submitted both updates to Apple. **LogGPT 1.5.0** saves the conversation from Safari on a Mac, iPhone or iPad. **Extract Chat 1.1.0** on the Mac turns that export into something I can read, print or use to start another chat.
+**[LogGPT 1.5.0 is available on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693)** for Mac, iPhone and iPad. It saves the conversation from Safari. **Extract Chat 1.1.0** turns that export into something I can read, print or use to start another chat on the Mac.{% unless extract_post.app_store_url %} Its App Store release is still pending.{% endunless %}
 
 ## I have a coffee shop. Well, on paper.
 
@@ -76,10 +76,11 @@ If somebody wants a copy to read or print, **Extract Chat can go straight from t
 
 ## Where to get them
 
-- **[LogGPT on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693)** - Safari on Mac, iPhone and iPad. [What's new in LogGPT 1.5.0 and LogGPT Plus]({{ log_post.url | default: '/projects/LogGPT/' | relative_url }}).
+- **[Get or update LogGPT 1.5.0 on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693)** for Safari on Mac, iPhone and iPad. [What's new in LogGPT 1.5.0 and LogGPT Plus]({{ log_post.url | default: '/projects/LogGPT/' | relative_url }}).
 - **{% if extract_post.app_store_url %}[Extract Chat on the Mac App Store]({{ extract_post.app_store_url }}){% else %}Extract Chat for Mac{% endif %}** - {% unless extract_post.app_store_url %}Mac App Store link coming soon. {% endunless %}[See the charts, PDF export and step-by-step walkthrough]({{ extract_post.url | default: '/projects/extract-chat/' | relative_url }}).
 
 That, incidentally, is as close as I intend to get to running a coffee shop. I'd have to get up too early.
+
 
 
 

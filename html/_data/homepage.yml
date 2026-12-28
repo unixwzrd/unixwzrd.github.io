@@ -3,7 +3,7 @@
 featured_projects:
   - name: LogGPT
     label: Safari extension
-    summary: Save ChatGPT conversations as JSON in Safari on Mac, iPhone, and iPad. The one-time Plus upgrade keeps selected available files in the same archive.
+    summary: Save ChatGPT and Claude conversations as JSON in Safari on Mac, iPhone, and iPad. The one-time Plus upgrade keeps selected available files in the same archive.
     action: Explore LogGPT
   - name: extract-chat
     label: Conversation archives
@@ -21,4 +21,5 @@ more_projects:
     summary: Listen to web articles through your own text-to-speech setup.
   - name: LLM-Ops-Kit
     summary: Operate and troubleshoot self-hosted AI services.
+
 

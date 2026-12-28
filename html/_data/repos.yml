@@ -3,7 +3,7 @@ repositories:
     owner: unixwzrd
     overrides:
       title: "LogGPT and LogGPT Plus"
-      description: "Save ChatGPT conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to save selected available files with the conversation in one .lgpt archive."
+      description: "Save ChatGPT and Claude conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to save selected available files with the conversation in one .lgpt archive."
       banner_image_url: "/assets/images/projects/LogGPT-banner.png"
       visibility: public
 
@@ -120,6 +120,7 @@ repositories:
       description: "A data-driven look at the scope, impact, and damage of parental alienation to children, families, and society."
       image_url: "/assets/images/projects/PA-devastation-1.png"
       visibility: private
+
 
 
 

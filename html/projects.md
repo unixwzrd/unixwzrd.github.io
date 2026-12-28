@@ -8,7 +8,7 @@ excerpt: "Projects across local-first AI, secure runtime secrets, developer tool
 
 ## Get the tools
 
-- **LogGPT and LogGPT Plus:** Save ChatGPT conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to keep selected available files with the conversation in one `.lgpt` archive. [Get LogGPT on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693) · [See how LogGPT works](/projects/LogGPT/)
+- **LogGPT and LogGPT Plus:** Save ChatGPT and Claude conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to keep selected available files with the conversation in one `.lgpt` archive. [Get LogGPT on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693) · [See how LogGPT works](/projects/LogGPT/)
 - **Extract Chat:** Turn a supported conversation export into readable Markdown or HTML on your Mac. The Mac App Store release is pending. [See the macOS walkthrough](/projects/extract-chat/macos/) · [Explore Extract Chat](/projects/extract-chat/)
 - **Secrets Kit:** A credential manager for macOS and Linux. Keep credentials on machines you control, with free local use and optional paid sync across networks. [Install the free client](/projects/Secrets-Kit/get-started/) · [See remote sync pricing](/projects/Secrets-Kit/pricing/)
 
@@ -46,6 +46,7 @@ Internal projects focus on applied AI for sensitive documents, including legal c
 
 More demos and how-to material are planned for local AI setup, secure automation, speech-to-text processing, and communication analysis. The goal is to show both what I can build and what you can run locally yourself.
 </div>
+
 
 
 

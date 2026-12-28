@@ -6,12 +6,12 @@ hide_banner_image: true
 toc: true
 support_project: LogGPT
 image: /assets/images/projects/LogGPT/LogGPT-Plus.png
-excerpt: "Enable LogGPT in Safari, export ChatGPT conversations, and save JSON files or Plus archives to Files on iPhone and iPad."
+excerpt: "Enable LogGPT in Safari, export ChatGPT or Claude conversations, and save JSON files or Plus archives to Files on iPhone and iPad."
 ---
 
-LogGPT saves the ChatGPT conversation you have open in Safari. **Basic** saves a `.json` file. **LogGPT Plus** is a one-time upgrade that can save the conversation and selected images, charts, attachments, and web thumbnails in a ZIP-based `.lgpt` archive. Both save to the Files app.
+LogGPT saves the ChatGPT or Claude conversation you have open in Safari. **Basic** saves a `.json` file. **LogGPT Plus** is a one-time upgrade that can save the conversation and selected available files in a ZIP-based `.lgpt` archive. Both save to the Files app.
 
-[LogGPT overview]({{ '/projects/LogGPT/' | relative_url }}) · [Privacy Policy]({{ '/Policies/Privacy_LogGPT_for_Safari/' | relative_url }}) · [LogGPT Issues on GitHub](https://github.com/unixwzrd/LogGPT/issues)
+[Get or update LogGPT on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693) · [LogGPT overview]({{ '/projects/LogGPT/' | relative_url }}) · [Privacy Policy]({{ '/Policies/Privacy_LogGPT_for_Safari/' | relative_url }}) · [LogGPT Issues on GitHub](https://github.com/unixwzrd/LogGPT/issues)
 
 This guide applies to iOS and iPadOS 16 or later. The screenshots show iOS and iPadOS 27.2. Open the iPhone screenshots under each step to see where Safari and Files place the controls. Tap any screenshot to enlarge it.
 
@@ -275,16 +275,13 @@ If the destination reads **Files ' File Provider Storage**, open **On My iPhone*
 
 LogGPT does not export PDF directly. Save the JSON or `.lgpt` file to Files, then move it to a Mac with iCloud Drive, AirDrop, or another file transfer. [Convert it to HTML with Extract Chat](/projects/extract-chat/macos/#can-i-save-a-pdf), open the HTML in Safari, and choose **File > Print > PDF > Save as PDF**. Check page breaks in the print preview first. The PDF is a static copy; keep the HTML and its matching artifact folder together to retain local file links and interactive features.
 
-{% if jekyll.environment == 'development' and site.unpublished == true %}
-
 ## Export from Claude
 
-**Release preview.** These steps are for the Claude-capable candidate and still need a pass on physical iPhone and iPad hardware. Use the illustrated ChatGPT steps above for the current App Store version.
+Claude support starts with LogGPT 1.5.0. The illustrated steps above show ChatGPT; here's what changes when you export from Claude.
 
 1. Open a signed-in conversation at `claude.ai` in Safari. Open LogGPT from Safari's extensions menu and allow access to `claude.ai` separately from `chatgpt.com`.
 2. Reload the open conversation and wait for Claude to finish its reply. Use the LogGPT download button in the conversation or choose **Download current conversation** from the extension menu.
 3. For Basic, export just the conversation as JSON. With Plus, turn on artifact downloads and choose available **Uploaded Content**, **Generated Content**, or both. Web thumbnails are a ChatGPT option, not a Claude export feature.
 4. Open Safari's Share menu and choose **Save LogGPT to Files**. Select a folder on your device or in iCloud Drive. Check that the JSON or `.lgpt` file is there before closing Safari.
 
-{% endif %}
 

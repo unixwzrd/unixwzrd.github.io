@@ -3,7 +3,7 @@ projects:
     owner: unixwzrd
     title: LogGPT and LogGPT Plus
     description: |-
-      Save ChatGPT conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to save selected available files with the conversation in one .lgpt archive.
+      Save ChatGPT and Claude conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to save selected available files with the conversation in one .lgpt archive.
     image_url: /assets/images/projects/LogGPT.png
     banner_image_url: /assets/images/projects/LogGPT-banner.png
     page_url: /projects/LogGPT/

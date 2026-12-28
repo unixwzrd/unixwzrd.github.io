@@ -104,7 +104,7 @@ One caution before sharing: the Mac app keeps the source JSON and captured files
 
 Back to the coffee shop. Suppose we've agreed that Sunday hours aren't changing. I'd like to give another model the weekday figures and see what it makes of them. I'd also like to find out whether it understood what we'd already decided *before* it starts drawing up a new schedule.
 
-1. **Save the original conversation.** Use [LogGPT 1.5.0 in Safari](/projects/LogGPT/2026/12/17/carry-an-ai-conversation-into-a-new-chat/) with the conversation open in Claude or ChatGPT. Basic JSON is enough for a text handoff. Use Plus if you also want to collect the available files in a single `.lgpt` archive.
+1. **Save the original conversation.** [Get LogGPT 1.5.0 on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693), then [export the open Claude or ChatGPT conversation in Safari](/projects/LogGPT/2026/12/17/carry-an-ai-conversation-into-a-new-chat/). Basic JSON is enough for a text handoff. Use Plus if you also want to collect the available files in a single `.lgpt` archive.
 2. **Prepare the handoff on your Mac.** Open the export in Extract Chat, select **Markdown** and enable **Create continuity chunks for a new conversation**. For this example, choose **Conversation only**. You can also select HTML or PDF for yourself.
 3. **Review what you're about to send.** Read `context-move-instructions.md` and check the numbered Markdown parts for anything private. Start a new chat in the other service. Give it the instructions and the first batch, then follow the upload plan in order. Wait for each acknowledgement before sending the next batch.
 4. **Supply the actual data.** A reference to a file on your Mac doesn't upload it. Attach the CSV or spreadsheet separately if you want the new model to check the figures.
@@ -141,6 +141,7 @@ That's why I wanted all three formats. I can give my manager the PDF, go back an
 Extract Chat is still [open source on GitHub](https://github.com/unixwzrd/extract-chat). If you work from a terminal, the Python command-line tool runs on Linux as well as macOS. Direct PDF export is a feature of the Mac app.
 
 [Extract Chat for Mac](/projects/extract-chat/) · [Earlier Mac walkthrough (1.0)](/projects/extract-chat/macos/) · [LogGPT and LogGPT Plus](/projects/LogGPT/)
+
 
 
 

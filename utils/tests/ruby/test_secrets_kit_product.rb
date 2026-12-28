@@ -366,16 +366,35 @@ class SecretsKitProductTest < Minitest::Test
     assert_nil prerelease.data["update_notice"], "The shared release notice must replace the stale manual version pointer"
   end
 
-  def test_current_maintenance_announcement_matches_the_release_and_preserves_security_boundaries
+  def test_current_release_points_to_a_published_announcement_and_matching_guides
     release = PRODUCTION.data.fetch("secrets_kit")
-    assert_equal "2.0.5", release.fetch("product_version")
-    assert_equal "v2.0.5", release.fetch("release_tag")
+    version = release.fetch("product_version")
+    tag = release.fetch("release_tag")
+    assert_equal "v#{version}", tag
+    announcement = PRODUCTION.posts.docs.find do |post|
+      post.relative_path.start_with?("projects/Secrets-Kit/_posts/") &&
+        "https://unixwzrd.ai#{ProjectPostPermalink.permalink_for_project_post(post)}" == release.fetch("release_announcement_url")
+    end
+    assert announcement
+    assert_equal version, announcement.data.fetch("release_version")
+    assert_equal "released", announcement.data.fetch("release_status")
+    assert_equal true, announcement.data["published"]
+    refute announcement.data["list_exclude"]
+    refute announcement.data["search_exclude"]
+    refute_equal false, announcement.data["sitemap"]
+    root = release.fetch("repository_url")
+    assert_includes announcement.content, "#{root}/releases/tag/#{tag}"
+    assert_includes announcement.content, "#{root}/blob/#{tag}/docs/INSTALL.md"
+    assert_includes announcement.content, "#{root}/blob/#{tag}/CHANGELOG.md"
+    assert_includes announcement.content, "seckit upgrade --check"
+  end
+
+  def test_205_maintenance_announcement_preserves_its_security_boundaries
     basename = "2026-11-18-secrets-kit-2-0-5-scoped-mcp-writes-and-sync-fixes.md"
     announcement = PRODUCTION.posts.docs.find { |post| File.basename(post.path) == basename }
     assert announcement
-    assert_equal release.fetch("product_version"), announcement.data.fetch("release_version")
+    assert_equal "2.0.5", announcement.data.fetch("release_version")
     assert_equal "released", announcement.data.fetch("release_status")
-    assert_equal "https://unixwzrd.ai#{PREFIX}2026/11/18/secrets-kit-2-0-5-scoped-mcp-writes-and-sync-fixes/", release.fetch("release_announcement_url")
     assert_equal "secrets-kit-2-0-5-scoped-mcp-writes-and-sync-fixes", announcement.data["permalink_slug"]
     assert_equal "/projects/Secrets-Kit/_posts/#{basename}", announcement.data["short_link_basis"]
     assert_equal "https://unixwzrd.ai/s/d756241670/", announcement.data["short_url"]
@@ -385,7 +404,7 @@ class SecretsKitProductTest < Minitest::Test
     refute announcement.data["search_exclude"]
     refute_equal false, announcement.data["sitemap"]
     %w[INSTALL.md CHANGELOG.md].each do |file|
-      assert_includes announcement.content, "#{release.fetch('repository_url')}/blob/#{release.fetch('release_tag')}/#{file == 'INSTALL.md' ? 'docs/' : ''}#{file}"
+      assert_includes announcement.content, "https://github.com/unixwzrd/Secrets-Kit/blob/v2.0.5/#{file == 'INSTALL.md' ? 'docs/' : ''}#{file}"
     end
     assert_includes announcement.content, "/releases/download/v2.0.5/install.sh"
     assert_includes announcement.content, "seckit upgrade --check"
@@ -684,6 +703,7 @@ class SecretsKitProductTest < Minitest::Test
     end
   end
 end
+
 
 
 

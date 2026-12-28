@@ -1,7 +1,7 @@
 {
-  "card_style_version": 8,
+  "card_style_version": 9,
   "contributors_count": 2,
-  "description": "Save ChatGPT conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to save selected available files with the conversation in one .lgpt archive.",
+  "description": "Save ChatGPT and Claude conversations from Safari on Mac, iPhone, and iPad. Export JSON, or use the one-time Plus upgrade to save selected available files with the conversation in one .lgpt archive.",
   "forks_count": 0,
   "language": "JavaScript",
   "name": "LogGPT",

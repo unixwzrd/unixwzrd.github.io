@@ -791,7 +791,7 @@ if ENV["READER_SITE"]
       assert_equal 1, toc.length
       refute toc.first.key?("open"), "The shared On this page index must start collapsed"
       sections = content.css("h2[id]").map { |heading| "##{heading['id']}" }
-      assert_equal 9, sections.length
+      assert_equal 10, sections.length
       assert_equal sections, toc.first.css("nav a").map { |link| link["href"] }
       images = content.css("figure.project-screenshot img")
       assert_equal 35, images.length
@@ -902,15 +902,21 @@ if ENV["READER_SITE"]
         assert_includes page.text, "LogGPT does not export PDF"
       end
       assert guide.at_css("a[href='/projects/extract-chat/macos/#can-i-save-a-pdf']")
-      assert_nil guide.at_css("#export-from-claude")
+      assert guide.at_css("h2#export-from-claude")
+      assert guide.at_css(".page-content a[href='#{store}']")
       assert_nil mac.at_css("#review-the-new-reading-view")
       log_post = "projects/LogGPT/2026/12/17/carry-an-ai-conversation-into-a-new-chat"
       extract_post = "projects/extract-chat/2026/12/19/extract-chat-1-1-claude-pdf-and-interactive-charts"
       overview = "technology/2026/12/23/taking-an-ai-conversation-with-you"
+      release = document(log_post).at_css(".post-content")
+      assert release.at_css("a[href='#{store}']")
+      assert_includes release.text, "Version 1.5.0 is a free update"
+      assert document(extract_post).at_css(".post-content a[href='#{store}']")
       assert loggpt.at_css("a[href='/#{log_post}/']")
       assert document("projects/extract-chat").at_css("a[href='/#{extract_post}/']")
       assert document("blog/technology").at_css("a[href='/#{overview}/']")
       article = document(overview).at_css(".post-content")
+      assert article.at_css("a[href='#{store}']")
       [log_post, extract_post].each do |path|
         assert document(path).at_css(".post-content"), path
         assert article.at_css("a[href='/#{path}/']"), path
@@ -1171,6 +1177,7 @@ if ENV["READER_SITE"]
     end
   end
 end
+
 
 
 

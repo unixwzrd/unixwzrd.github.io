@@ -6,7 +6,7 @@ category: LogGPT
 categories: [technology]
 content_type: release
 release_version: "1.5.0"
-release_status: preview
+release_status: released
 permalink_slug: carry-an-ai-conversation-into-a-new-chat
 short_link_basis: "/projects/LogGPT/_posts/2026-12-17-carry-an-ai-conversation-into-a-new-chat.md"
 short_url: "https://unixwzrd.ai/s/6675a6e173/"
@@ -16,9 +16,9 @@ image: /assets/images/projects/LogGPT-banner.png
 excerpt: "Save a Claude or ChatGPT conversation in Safari on Mac, iPhone or iPad. Take the JSON alone, or use LogGPT Plus to pack the files you sent and the ones you got back."
 ---
 
-**[Get LogGPT on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693)** - available now for Mac, iPhone and iPad.
+**[Get LogGPT 1.5.0 on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693)** for Mac, iPhone and iPad.
 
-**Already have LogGPT?** Version 1.5.0 will be a free update when it's released. If you've already bought LogGPT Plus, you won't need to buy it again.
+**Already have LogGPT?** Version 1.5.0 is a free update. If you've already bought LogGPT Plus, you won't need to buy it again.
 
 Several people have sent me links to browser extensions that download Claude conversations. The question was usually some variation of "Why can't I do that with LogGPT?"
 
@@ -81,6 +81,7 @@ I've put the [step-by-step handoff and the interactive coffee shop charts in the
 LogGPT is still open source. You'll find the [source code on GitHub](https://github.com/unixwzrd/LogGPT).
 
 [LogGPT for Safari](/projects/LogGPT/) · [iPhone and iPad guide](/projects/LogGPT/ios-guide/) · [LogGPT on the App Store](https://apps.apple.com/us/app/loggpt/id6743342693)
+
 
 
 

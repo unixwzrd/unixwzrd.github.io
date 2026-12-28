@@ -2,15 +2,58 @@
 
 This changelog records changes to site behavior, operational tooling, scripts, build validation, and shared templates. Routine articles, post corrections, publication dates, and social copy do not require entries. Backfilled entries use the repository change date, not a verified deployment date.
 
-## Unreleased: Tooling consolidation and artifact housekeeping
+## Unreleased: 2026-12-27 project thumbnails and product updates
 
+- Fix the overlap between repository descriptions and counts on all ten locally generated GitHub thumbnails. Center the repository name and description together above the statistics, align the count boxes with the language panel, and bump the card style version to 9. Regenerate the PNGs from cached metadata and leave custom banners unchanged.
+- Update the homepage, project catalog, LogGPT overview, and iPhone/iPad guide for Claude support in LogGPT 1.5.0. Explain how to export a Claude conversation alongside the illustrated ChatGPT instructions.
+- Point the Secrets Kit overview and release notices to the 2.0.6 security maintenance announcement. Read the overview version and download link from shared release data. Check the current announcement and guide links against that data while retaining separate coverage for the 2.0.5 announcement.
+
+## 2026-12-24: Image cleanup staging
+
+- Stage temporary images under the ignored `utils/output/.image-cleanup-staging/` directory so Jekyll cannot pick them up during a build. Report the cleanup command's exit code when it fails without diagnostic output.
+
+## 2026-12-23: Image privacy tools and conversation export guides
+
+- Add the opt-in `utils/bin/audit_image_privacy.py` command. It checks PNG, JPEG, and WebP files without modifying them, reports selected metadata field names without exposing their values, and lists unreadable files and skipped symlinks separately. Cache scan results locally for incremental checks.
+- Add `utils/bin/cleanup-site-images` to strip image metadata and provenance with UnicodeFix. Run an incremental pass on Jekyll startup, check Git changes on shutdown, and process individual images through the file watcher. Both image tools run locally and stay out of hosted checks.
+- Add interactive Extract Chat examples with locally hosted Chart.js and screenshot fallbacks. Extend the diagram viewer to accept same-origin WebP images under `/assets/images/` alongside SVG files.
+- Expand the LogGPT and Extract Chat guides and support links to cover saving files, inspecting exported agent activity, preparing Markdown chunks, customizing HTML, and printing a static PDF from Safari.
+
+## 2026-12-14: Pages deployment, link checks, and project artwork
+
+- Split GitHub Pages builds and deployments into separate jobs so a deployment can be retried independently. Serialize Pages runs, give the build read-only access to repository contents, and reserve the identity token permission for deployment.
+- Apply project post permalinks and inject short links before the local link checker validates destinations.
+- Document the Secrets Kit hero layout and add a tested Python/Pillow compositor that scales the original banner proportionally and places it in a consistent frame.
+- Update the WebReader for Safari overview and add a privacy policy covering on-device speech, optional remote providers, and local storage.
+
+## 2026-12-02: Ruby dependencies
+
+- Update the locked versions of `addressable` from 2.9.1 to 2.10.0 and `public_suffix` from 7.0.5 to 7.1.0.
+
+## 2026-12-01: Resource pages and project descriptions
+
+- Add a reusable Parental Alienation Study Group announcement footer, expand the resource directory, and update selected country contacts. Distinguish local emergency services from international support directories.
+- Name Remote Secret Sync explicitly in the Secrets Kit catalog description and update the corresponding reader test.
+
+## 2026-11-30: Preview listener and project catalog
+
+- Change the default `jekyll-site` preview listener to `0.0.0.0` (all IPv4 interfaces). Previews have no login and include drafts by default. Use `--localhost` to keep the preview on this machine or `JEKYLL_BIND_HOST` to select a bind address. The `--lan HOST` option controls the hostname advertised in preview links.
+- Put LogGPT and Extract Chat first in the project catalog and set explicit public, private, or hidden visibility for each project.
+
+## 2026-11-29: Preview options and LogGPT privacy
+
+- Add `--localhost` to the preview wrapper and use the Mac's `.local` hostname in LAN preview links when available. Reject conflicting `--localhost` and `--lan` options.
+- Revise the LogGPT privacy policy to cover Basic and Plus exports, Safari permissions, third-party file requests, and temporary storage on iPhone and iPad. Link the policy from the mobile guide.
+
+## 2026-11-28: Tooling consolidation, short links, and artifact housekeeping
+
+- Check short-link front matter locally with the same verifier used in CI. When metadata is missing or stale, show the command to backfill the affected post before staging it again.
 - Consolidate maintained commands under `utils/`, with operator and authoring commands in `utils/bin/`, checks and build verifiers in `utils/bin/checks/`, shared support in `utils/lib/`, automated Ruby/Python/browser suites in `utils/tests/`, and manual network/email/service diagnostics in `utils/bin/diagnostics/`. Remove the old root scripts directory and relocated-tool aliases; update callers and tutorial references to canonical paths without compatibility symlinks.
 - Replace the absolute `utils/bin/pre-commit` symlink with a portable wrapper that skips the networked, staging project-data refresh; leave the installed `.git/hooks/pre-commit` unchanged. Add a local-only Playwright wrapper that blocks external requests, rejects public/production hosts, owns its session lifecycle, and retains timestamped evidence.
 - Add `utils/bin/check-site test` for deterministic local regressions, with `--site PATH` for an existing rendered build, and an artifact command that reports old browser diagnostics by default. Reviewed-manifest cleanup is explicit and is not part of commits or CI. Existing output is not deleted.
 - Update the CHANGELOG and active operator guides to match current Pages artifact deployment, environment selection, support flow, tools, tests, and cleanup safeguards.
 - Make each automatic release-notice heading a direct link to its announcement. Preserve the original notices and product-overview links, with source and rendered regression coverage.
 - Add artifact safety and tooling-catalog coverage, including macOS case aliases, held-directory-descriptor deletion, changed-file refusal, active/pinned evidence, clean-checkout imports, canonical entry points, and rejection of retired paths or tooling symlinks. Declare the existing environment check's `packaging` dependency explicitly.
-- Add local-only `cleanup-site-images` (UnicodeFix `cleanup-text` with metadata and provenance stripping) for PNG/JPEG/WebP under `html/`, with an incremental stamp cache, git-changed mode, file-watcher hook, and `jekyll-site` start/stop integration. Not part of hosted GitHub checks.
 
 ## 2026-11-27: Local validation environment and permission preservation
 
@@ -25,7 +68,7 @@ This changelog records changes to site behavior, operational tooling, scripts, b
 
 ## 2026-11-23: Trusted-LAN draft preview
 
-- Allow `jekyll-site` to serve draft-inclusive previews on a caller-supplied LAN hostname while binding the listener to all IPv4 interfaces. Preserve localhost-only default, canonical production URLs, and existing build/index steps; document that LAN previews have no authentication and must remain on trusted networks.
+- Allow `jekyll-site` to serve draft-inclusive previews on a caller-supplied LAN hostname while binding the listener to all IPv4 interfaces. Preserve canonical production URLs and existing build and indexing steps. The localhost-only default at the time changed on November 30. LAN previews have no authentication and must remain on trusted networks.
 - Add wrapper regression tests and keep the existing GitHub Pages artifact workflow unchanged.
 
 ## 2026-11-20: Extract Chat policies and product documentation
@@ -712,6 +755,7 @@ This changelog records changes to site behavior, operational tooling, scripts, b
 - Set up pre-commit hooks
 - Update permalinks to meet new requirements
 - Add required front matter to all pages
+
 
 
 

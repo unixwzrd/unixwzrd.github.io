@@ -1,5 +1,5 @@
 {
-  "card_style_version": 8,
+  "card_style_version": 9,
   "contributors_count": 1,
   "description": "Run GPT-OSS and other MLX-compatible models through a single, lightweight interface.",
   "forks_count": 0,
@@ -23,3 +23,4 @@
   ],
   "updated_at": "2026-06-10T11:38:37Z"
 }
+

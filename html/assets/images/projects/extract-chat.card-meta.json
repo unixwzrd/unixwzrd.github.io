@@ -1,5 +1,5 @@
 {
-  "card_style_version": 8,
+  "card_style_version": 9,
   "contributors_count": 1,
   "description": "Convert supported conversation exports locally into HTML or Markdown. Keep links to files included in the export, or prepare numbered Markdown chunks to carry context into a new chat.",
   "forks_count": 0,

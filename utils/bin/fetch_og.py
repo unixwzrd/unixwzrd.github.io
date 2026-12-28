@@ -28,7 +28,7 @@ DEFAULT_HEADERS = {
 }
 
 REFRESH_EXISTING_IMAGES = False
-CARD_STYLE_VERSION = 8
+CARD_STYLE_VERSION = 9
 
 
 def should_refresh_existing_images() -> bool:
@@ -245,26 +245,31 @@ def generate_project_card(
       border: 0;
       font-weight: 700;
     }}
-    .repo {{
+    .summary {{
       position: absolute;
+      top: 90px;
       left: 48px;
-      top: 132px;
-      margin: 0;
-      width: 780px;
-      font-size: 68px;
+      right: 48px;
+      height: 296px;
+      overflow: hidden;
+      word-wrap: break-word;
+    }}
+    .summary-text {{
+      display: table-cell;
+      height: inherit;
+      vertical-align: middle;
+    }}
+    .repo {{
+      font-size: 58px;
       line-height: 1.02;
       font-weight: 700;
       color: #223148;
       letter-spacing: -0.03em;
     }}
     .description {{
-      position: absolute;
-      left: 48px;
-      top: 270px;
-      width: 930px;
-      margin: 0;
-      font-size: 34px;
-      line-height: 1.3;
+      margin: 24px 0 0;
+      font-size: 32px;
+      line-height: 1.25;
       color: #263c55;
       font-weight: 600;
     }}
@@ -272,15 +277,15 @@ def generate_project_card(
       position: absolute;
       left: 48px;
       right: 48px;
-      bottom: 38px;
-      height: 164px;
+      bottom: 40px;
+      height: 150px;
     }}
     .stat {{
       display: inline-block;
       width: 138px;
-      height: 138px;
+      height: 100%;
       margin-right: 12px;
-      padding: 16px 16px 14px 16px;
+      padding: 37px 16px 0;
       box-sizing: border-box;
       border-radius: 18px;
       background: rgba(255,255,255,0.98);
@@ -304,7 +309,7 @@ def generate_project_card(
     .language {{
       display: inline-block;
       width: 486px;
-      height: 150px;
+      height: 100%;
       padding: 14px 18px;
       box-sizing: border-box;
       border-radius: 18px;
@@ -361,8 +366,12 @@ def generate_project_card(
   <div class="card">
     <div class="frame"></div>
     <div class="brand">Distributed Thinking Systems LLC</div>
-    <div class="repo">{safe_repo_label}</div>
-    <p class="description">{safe_description}</p>
+    <div class="summary">
+      <div class="summary-text">
+        <div class="repo">{safe_repo_label}</div>
+        <p class="description">{safe_description}</p>
+      </div>
+    </div>
     <div class="stats">
       <div class="stat">
         <div class="stat-label">Contrib</div>
@@ -1045,4 +1054,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

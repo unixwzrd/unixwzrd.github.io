@@ -1,5 +1,5 @@
 {
-  "card_style_version": 8,
+  "card_style_version": 9,
   "contributors_count": 1,
   "description": "Information on optimizing python libraries specifically for oobabooga to take advantage of Apple Silicon and Accelerate Framework.",
   "forks_count": 6,
@@ -18,3 +18,4 @@
   ],
   "updated_at": "2026-09-14T18:09:47Z"
 }
+
